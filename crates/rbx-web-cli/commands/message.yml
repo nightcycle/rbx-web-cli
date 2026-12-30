@@ -1,0 +1,10 @@
+about: Messages to an experience's live servers.
+commands:
+  publish:
+    about: Publish a message to a MessagingService topic.
+    op: POST apis/cloud/v2/universes/{universeId}:publishMessage
+    params: { universeId: $universe }
+    body: json
+    arguments:
+      topic: { to: /topic, about: The topic servers subscribe to. }
+      message: { to: /message, about: The message. }

@@ -1,0 +1,42 @@
+about: Places of an experience.
+commands:
+  list:
+    about: List an experience's places.
+    op: GET develop/v1/universes/{universeId}/places
+    params: { universeId: $universe, limit: 100 }
+    items: /data
+    show: { ID: /id, NAME: /name }
+  view:
+    about: Show one place.
+    op: GET apis/cloud/v2/universes/{universeId}/places/{placeId}
+    params: { universeId: $universe, placeId: $place }
+    show:
+      name: /displayName
+      description: /description
+      server size: /serverSize
+      start place: /root
+      created: /createTime
+      updated: /updateTime
+  update:
+    about: Change a place's name, description or server size.
+    op: PATCH apis/cloud/v2/universes/{universeId}/places/{placeId}
+    params: { universeId: $universe, placeId: $place }
+    body: json
+    mask: updateMask
+    options:
+      name: { to: /displayName, about: A new name. }
+      description: { to: /description, about: A new description. }
+      server-size: { to: /serverSize, type: integer, about: The most players in one server. }
+    show: { name: /displayName, server size: /serverSize }
+  publish:
+    about: Publish a place file (.rbxl or .rbxlx) as a place's new version.
+    op: POST apis/universes/v1/{universeId}/places/{placeId}/versions
+    params: { universeId: $universe, placeId: $place, versionType: Published }
+    body: file
+    show: { version: /versionNumber }
+  save:
+    about: Save a place file (.rbxl or .rbxlx) as a new version, without publishing it to players.
+    op: POST apis/universes/v1/{universeId}/places/{placeId}/versions
+    params: { universeId: $universe, placeId: $place, versionType: Saved }
+    body: file
+    show: { version: /versionNumber }

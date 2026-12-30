@@ -1,0 +1,13 @@
+about: Roblox groups.
+commands:
+  view:
+    about: Show a group.
+    op: GET apis/cloud/v2/groups/{group_id}
+    params: { group_id: <group> }
+    show: { name: /displayName, description: /description, owner: /owner, members: /memberCount, verified: /verified, created: /createTime }
+  members:
+    about: List a group's members.
+    op: GET apis/cloud/v2/groups/{group_id}/memberships
+    params: { group_id: <group>, maxPageSize: 100 }
+    items: /groupMemberships
+    show: { USER: /user, ROLE: /role, JOINED: /createTime }

@@ -1,0 +1,43 @@
+about: Game passes of an experience.
+commands:
+  list:
+    about: List an experience's game passes.
+    op: GET apis/game-passes/v1/universes/{universeId}/game-passes/creator
+    params: { universeId: $universe }
+    items: /gamePasses
+    show: { ID: /gamePassId, NAME: /name, PRICE: /priceInformation/defaultPriceInRobux, FOR SALE: /isForSale }
+  view:
+    about: Show a game pass.
+    op: GET apis/game-passes/v1/universes/{universeId}/game-passes/{gamePassId}/creator
+    params: { universeId: $universe, gamePassId: <pass> }
+    show:
+      name: /name
+      description: /description
+      for sale: /isForSale
+      price: /priceInformation/defaultPriceInRobux
+      icon: /iconAssetId
+      created: /createdTimestamp
+      updated: /updatedTimestamp
+  create:
+    about: Create a game pass.
+    op: POST apis/game-passes/v1/universes/{universeId}/game-passes
+    params: { universeId: $universe }
+    body: form
+    options:
+      name: { to: name, required: true, about: Its name. }
+      description: { to: description, about: Its description. }
+      price: { to: price, type: integer, about: Its price in Robux. }
+      for-sale: { to: isForSale, type: boolean, about: Whether players can buy it. }
+      icon: { to: imageFile, type: file, about: Its icon. }
+    show: { id: /gamePassId, name: /name }
+  update:
+    about: Change a game pass.
+    op: PATCH apis/game-passes/v1/universes/{universeId}/game-passes/{gamePassId}
+    params: { universeId: $universe, gamePassId: <pass> }
+    body: form
+    options:
+      name: { to: name, about: A new name. }
+      description: { to: description, about: A new description. }
+      price: { to: price, type: integer, about: A new price in Robux. }
+      for-sale: { to: isForSale, type: boolean, about: Whether players can buy it. }
+      icon: { to: imageFile, type: file, about: A new icon. }

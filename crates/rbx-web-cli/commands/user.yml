@@ -1,0 +1,7 @@
+about: Roblox users.
+commands:
+  view:
+    about: Show a user.
+    op: GET apis/cloud/v2/users/{user_id}
+    params: { user_id: <user> }
+    show: { name: /name, display name: /displayName, about: /about, locale: /locale, joined: /createTime }

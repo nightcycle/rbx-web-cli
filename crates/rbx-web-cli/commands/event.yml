@@ -1,0 +1,12 @@
+about: Events of an experience.
+commands:
+  list:
+    about: List an experience's events that have not ended.
+    op: GET apis/virtual-events/v3/universes/{universeId}/game-events
+    params: { universeId: $universe, pageSize: 100 }
+    items: /gameEvents
+    show: { ID: /id, TITLE: /title, VISIBILITY: /visibility, STARTS: /startTime, ENDS: /endTime }
+  view:
+    about: Show one event.
+    op: GET apis/virtual-events/v3/game-events/{eventId}
+    params: { eventId: <event> }

@@ -1,0 +1,25 @@
+[package]
+name = "rbx-web-cli"
+description = "Roblox's web APIs from the command line."
+readme = "../../README.md"
+keywords = ["roblox", "open-cloud", "cli"]
+categories = ["command-line-utilities"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "rbx-web"
+path = "src/main.rs"
+
+[dependencies]
+rbx-web.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

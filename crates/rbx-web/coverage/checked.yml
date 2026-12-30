@@ -1,0 +1,77 @@
+# How far each operation has been proven against the live API. An operation that is not listed is
+# `documented`: it is in Roblox's document and nobody has recorded running it.
+#
+#   probed    a GET has answered, and its fields were read.
+#   verified  a write was sent and its effect was read back.
+#
+# Do not raise a level on the strength of the document. `seen` says what the evidence is.
+#
+# Everything here so far was seen by rollout, in one sandbox experience, between 2026-12-01 and
+# 2026-12-07: github.com/nightcycle/rollout, `docs/09-verification.md` and the `verified:` marks in
+# `resources/`. A write is listed only where that record says this very call was made; where a mark
+# there could rest on either a create or an update and the record does not say which, it is left out.
+
+probed:
+  GET apis/assets/v1/assets/{assetId}: rollout asset
+  GET apis/cloud/v2/universes/{universeId}: rollout experience
+  GET apis/cloud/v2/universes/{universeId}/places/{placeId}: rollout place
+  GET apis/cloud/v2/universes/{universeId}/secrets: rollout secret
+  GET apis/cloud/v2/users/{user_id}/asset-quotas: rollout assetQuota
+  GET apis/creator-configs-public-api/v1/configs/universes/{universeId}/repositories/{repository}: rollout config
+  GET apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/experiments/{experimentId}: rollout experiment
+  GET apis/developer-products/v2/universes/{universeId}/developer-products/{productId}/creator: rollout product
+  GET apis/game-passes/v1/universes/{universeId}/game-passes/{gamePassId}/creator: rollout pass
+  GET apis/matchmaking-api/v1/matchmaking/player-attributes/{universeId}: rollout playerAttribute
+  GET apis/matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}: rollout scoringConfiguration
+  GET apis/matchmaking-api/v1/matchmaking/scoring-configurations/{universeId}: rollout customSignal
+  GET apis/matchmaking-api/v1/matchmaking/scoring-configurations/{universeId}/places: rollout place
+  GET apis/matchmaking-api/v1/matchmaking/server-attributes/{universeId}: rollout serverAttribute
+  GET apis/notifications/v1/developer-configuration/experience-notification: rollout notification
+  GET apis/place-version-history-api/v1/{placeId}/history: rollout place
+  GET apis/thumbnail-personalization-api/v1/universes/{universeId}/thumbnails: rollout homepageThumbnail
+  GET apis/virtual-events/v3/game-events/{eventId}: rollout event
+  GET badges/v1/badges/{badgeId}: rollout badge
+  GET develop/v1/universes/{universeId}: rollout experience
+  GET develop/v1/universes/{universeId}/configuration: rollout experience
+  GET develop/v1/universes/{universeId}/teamcreate: rollout experience
+  GET develop/v2/places/{placeId}: rollout place
+  GET gameinternationalization/v1/automatic-translation/games/{gameId}/feature-status: rollout experience
+  GET gameinternationalization/v1/automatic-translation/games/{gameId}/quota: rollout experience
+  GET gameinternationalization/v1/game-thumbnails/games/{gameId}/images: rollout localizedThumbnail
+  GET localizationtables/v1/localization-table/tables/{tableId}/entries: rollout localizationEntry
+
+verified:
+  PATCH apis/cloud/v2/universes/{universeId}: rollout experience
+  PATCH apis/cloud/v2/universes/{universeId}/places/{placeId}: rollout place
+  PATCH apis/matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}: rollout scoringConfiguration
+  PATCH develop/v2/places/{placeId}: rollout place
+  PATCH develop/v2/universes/{universeId}/configuration: rollout experience
+  PATCH localizationtables/v1/localization-table/tables/{tableId}: rollout localizationEntry
+  POST apis/assets/v1/assets: rollout asset
+  POST apis/matchmaking-api/v1/matchmaking/player-attribute: rollout playerAttribute
+  POST apis/matchmaking-api/v1/matchmaking/scoring-configuration/place: rollout place
+  POST apis/matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}/signals: rollout customSignal
+  POST apis/matchmaking-api/v1/matchmaking/server-attribute: rollout serverAttribute
+  POST apis/thumbnail-personalization-api/v1/universes/{universeId}/thumbnails/uploads: rollout homepageThumbnail
+  POST apis/universes/v1/{universeId}/places/{placeId}/versions: rollout place
+  POST gameinternationalization/v1/game-thumbnails/games/{gameId}/language-codes/{languageCode}/alt-text: rollout localizedThumbnail
+  POST gameinternationalization/v1/game-thumbnails/games/{gameId}/language-codes/{languageCode}/image: rollout localizedThumbnail
+  PUT apis/creator-configs-public-api/v1/configs/universes/{universeId}/repositories/{repository}/draft:overwrite: rollout config
+  # Created, changed and removed, each step recorded as passed ("docs/09", the runs of 2026-12-01).
+  POST badges/v1/universes/{universeId}/badges: rollout badge
+  PATCH badges/v1/badges/{badgeId}: rollout badge
+  POST publish/v1/badges/{badgeId}/icon: rollout badge
+  POST apis/game-passes/v1/universes/{universeId}/game-passes: rollout pass
+  PATCH apis/game-passes/v1/universes/{universeId}/game-passes/{gamePassId}: rollout pass
+  POST apis/developer-products/v2/universes/{universeId}/developer-products: rollout product
+  PATCH apis/developer-products/v2/universes/{universeId}/developer-products/{productId}: rollout product
+  POST apis/notifications/v1/developer-configuration/create-notification: rollout notification
+  POST apis/notifications/v1/developer-configuration/update-notification: rollout notification
+  POST apis/virtual-events/v3/universes/{universeId}/game-events: rollout event
+  PATCH apis/virtual-events/v3/game-events/{eventId}: rollout event
+  POST apis/cloud/v2/universes/{universeId}/secrets: rollout secret
+  PATCH apis/cloud/v2/universes/{universeId}/secrets/{secretId}: rollout secret
+  PATCH apis/assets/v1/assets/{assetId}: rollout asset
+  POST apis/matchmaking-api/v1/matchmaking/scoring-configuration: rollout scoringConfiguration
+  PATCH apis/matchmaking-api/v1/matchmaking/player-attribute/{attributeId}: rollout playerAttribute
+  PATCH apis/matchmaking-api/v1/matchmaking/server-attribute/{attributeId}: rollout serverAttribute

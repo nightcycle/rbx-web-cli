@@ -1,0 +1,47 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+repository = "https://github.com/nightcycle/rbx-web-cli"
+
+[workspace.dependencies]
+# Internal crates.
+rbx-web = { path = "crates/rbx-web", version = "0.1.0" }
+rbx-web-cli = { path = "crates/rbx-web-cli", version = "0.1.0" }
+
+# External crates. Add new ones here, then reference them with `workspace = true`.
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml_ng = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip"] }
+percent-encoding = "2"
+url = "2"
+clap = { version = "4", features = ["derive", "string"] }
+dotenvy = "0.15"
+sha2 = "0.10"
+
+# No `unwrap`, `expect` or `panic!` outside tests. The test exemptions are in clippy.toml.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+
+# The document is several megabytes of JSON, and most tests read, copy or compare it. Unoptimised, that
+# is most of what the tests spend their time on. Debug assertions and overflow checks stay on.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

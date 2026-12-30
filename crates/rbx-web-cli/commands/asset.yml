@@ -1,0 +1,36 @@
+about: Assets.
+commands:
+  view:
+    about: Show an asset.
+    op: GET apis/assets/v1/assets/{assetId}
+    params: { assetId: <asset> }
+    show:
+      name: /displayName
+      description: /description
+      type: /assetType
+      state: /state
+      moderation: /moderationResult/moderationState
+      revision: /revisionId
+      updated: /revisionCreateTime
+  upload:
+    about: Upload a file as a new asset and wait until Roblox has made it. Only a free upload.
+    op: POST apis/assets/v1/assets
+    body: form
+    # As for a badge: an upload that would cost Robux is refused.
+    fixed: { "request:/creationContext/expectedPrice": 0 }
+    arguments:
+      file: { to: fileContent, type: file, about: The file to upload. }
+    options:
+      type: { to: "request:/assetType", required: true, about: "Roblox's name for the asset's type, such as Image, Decal, Audio, Model or Video." }
+      name: { to: "request:/displayName", required: true, about: The asset's name. }
+      description: { to: "request:/description", default: "", about: The asset's description. }
+      user: { to: "request:/creationContext/creator/userId", about: The ID of the user who will own it. }
+      group: { to: "request:/creationContext/creator/groupId", about: The ID of the group that will own it. }
+    one-of: [user, group]
+    wait:
+      op: GET apis/assets/v1/operations/{operationId}
+      param: operationId
+      from: /operationId
+      done: /done
+      failed: /error/message
+    show: { id: /response/assetId, name: /response/displayName }

@@ -1,0 +1,43 @@
+about: Developer products of an experience.
+commands:
+  list:
+    about: List an experience's developer products.
+    op: GET apis/developer-products/v2/universes/{universeId}/developer-products/creator
+    params: { universeId: $universe }
+    items: /developerProducts
+    show: { ID: /productId, NAME: /name, PRICE: /priceInformation/defaultPriceInRobux, FOR SALE: /isForSale }
+  view:
+    about: Show a developer product.
+    op: GET apis/developer-products/v2/universes/{universeId}/developer-products/{productId}/creator
+    params: { universeId: $universe, productId: <product> }
+    show:
+      name: /name
+      description: /description
+      for sale: /isForSale
+      price: /priceInformation/defaultPriceInRobux
+      icon: /iconImageAssetId
+      created: /createdTimestamp
+      updated: /updatedTimestamp
+  create:
+    about: Create a developer product.
+    op: POST apis/developer-products/v2/universes/{universeId}/developer-products
+    params: { universeId: $universe }
+    body: form
+    options:
+      name: { to: name, required: true, about: Its name. }
+      description: { to: description, about: Its description. }
+      price: { to: price, type: integer, about: Its price in Robux. }
+      for-sale: { to: isForSale, type: boolean, about: Whether players can buy it. }
+      icon: { to: imageFile, type: file, about: Its icon. }
+    show: { id: /productId, name: /name }
+  update:
+    about: Change a developer product.
+    op: PATCH apis/developer-products/v2/universes/{universeId}/developer-products/{productId}
+    params: { universeId: $universe, productId: <product> }
+    body: form
+    options:
+      name: { to: name, about: A new name. }
+      description: { to: description, about: A new description. }
+      price: { to: price, type: integer, about: A new price in Robux. }
+      for-sale: { to: isForSale, type: boolean, about: Whether players can buy it. }
+      icon: { to: imageFile, type: file, about: A new icon. }

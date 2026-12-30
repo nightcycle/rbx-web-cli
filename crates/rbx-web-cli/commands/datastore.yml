@@ -1,0 +1,30 @@
+about: Data stores of an experience.
+commands:
+  list:
+    about: List an experience's data stores.
+    op: GET apis/cloud/v2/universes/{universe_id}/data-stores
+    params: { universe_id: $universe, maxPageSize: 100 }
+    items: /dataStores
+    show: { NAME: /id, CREATED: /createTime, STATE: /state }
+  keys:
+    about: List the keys of a data store.
+    op: GET apis/cloud/v2/universes/{universe_id}/data-stores/{data_store_id}/entries
+    params: { universe_id: $universe, data_store_id: <store>, maxPageSize: 100 }
+    items: /dataStoreEntries
+    show: { KEY: /id }
+  get:
+    about: Print the entry at a key, with its value, as JSON.
+    op: GET apis/cloud/v2/universes/{universe_id}/data-stores/{data_store_id}/entries/{entry_id}
+    params: { universe_id: $universe, data_store_id: <store>, entry_id: <key> }
+  set:
+    about: Set the value at a key, making the entry if there is none.
+    op: PATCH apis/cloud/v2/universes/{universe_id}/data-stores/{data_store_id}/entries/{entry_id}
+    params: { universe_id: $universe, data_store_id: <store>, entry_id: <key>, allowMissing: true }
+    body: json
+    arguments:
+      value: { to: /value, type: json, about: "The value, as JSON: 5, '\"text\"' or '{\"coins\": 5}'." }
+  delete:
+    about: Delete the entry at a key.
+    op: DELETE apis/cloud/v2/universes/{universe_id}/data-stores/{data_store_id}/entries/{entry_id}
+    params: { universe_id: $universe, data_store_id: <store>, entry_id: <key> }
+    confirm: this deletes players' data

@@ -1,0 +1,38 @@
+about: An experience (a universe).
+commands:
+  view:
+    about: Show an experience.
+    op: GET apis/cloud/v2/universes/{universeId}
+    params: { universeId: $universe }
+    show:
+      name: /displayName
+      description: /description
+      visibility: /visibility
+      age rating: /ageRating
+      owner (user): /user
+      owner (group): /group
+      start place: /rootPlace
+      voice chat: /voiceChatEnabled
+      created: /createTime
+      updated: /updateTime
+  update:
+    about: Change an experience's settings.
+    op: PATCH apis/cloud/v2/universes/{universeId}
+    params: { universeId: $universe }
+    body: json
+    mask: updateMask
+    options:
+      visibility: { to: /visibility, about: "PUBLIC or PRIVATE." }
+      voice-chat: { to: /voiceChatEnabled, type: boolean, about: Whether voice chat is on. }
+      desktop: { to: /desktopEnabled, type: boolean, about: Whether it can be played on a computer. }
+      mobile: { to: /mobileEnabled, type: boolean, about: Whether it can be played on a phone. }
+      tablet: { to: /tabletEnabled, type: boolean, about: Whether it can be played on a tablet. }
+      console: { to: /consoleEnabled, type: boolean, about: Whether it can be played on a console. }
+      vr: { to: /vrEnabled, type: boolean, about: Whether it can be played in VR. }
+    show: { name: /displayName, visibility: /visibility }
+  restart-servers:
+    about: Restart the experience's live servers.
+    op: POST apis/cloud/v2/universes/{universeId}:restartServers
+    params: { universeId: $universe }
+    body: json
+    confirm: this disconnects every player from the servers it restarts

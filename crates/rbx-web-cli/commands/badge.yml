@@ -1,0 +1,49 @@
+about: Badges of an experience.
+commands:
+  list:
+    about: List an experience's badges.
+    op: GET badges/v1/universes/{universeId}/badges
+    params: { universeId: $universe, limit: 100 }
+    items: /data
+    show: { ID: /id, NAME: /name, ENABLED: /enabled, AWARDED: /statistics/awardedCount }
+  view:
+    about: Show one badge.
+    op: GET badges/v1/badges/{badgeId}
+    params: { badgeId: <badge> }
+    show:
+      name: /name
+      description: /description
+      enabled: /enabled
+      icon: /iconImageId
+      awarded: /statistics/awardedCount
+      created: /created
+      updated: /updated
+  create:
+    about: Create a badge. Only a free one; Roblox refuses the call when it would cost Robux.
+    op: POST badges/v1/universes/{universeId}/badges
+    params: { universeId: $universe }
+    body: form
+    # The cost Roblox is told to expect. When there is one, the call is refused and nothing is spent.
+    fixed: { paymentSourceType: 1, expectedCost: 0 }
+    options:
+      name: { to: name, required: true, about: The badge's name. }
+      description: { to: description, about: What it is for. }
+      icon: { to: files, type: file, required: true, about: The icon. }
+      enabled: { to: isActive, type: boolean, about: Whether it can be awarded. }
+    show: { id: /id, name: /name }
+  update:
+    about: Change a badge.
+    op: PATCH badges/v1/badges/{badgeId}
+    params: { badgeId: <badge> }
+    body: json
+    options:
+      name: { to: /name, about: A new name. }
+      description: { to: /description, about: A new description. }
+      enabled: { to: /enabled, type: boolean, about: Whether it can be awarded. }
+  set-icon:
+    about: Replace a badge's icon.
+    op: POST publish/v1/badges/{badgeId}/icon
+    params: { badgeId: <badge> }
+    body: form
+    arguments:
+      icon: { to: Files, type: file, about: The new icon. }

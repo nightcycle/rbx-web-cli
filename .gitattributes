@@ -1,0 +1,8 @@
+# Every text file is checked out with LF line endings, on every platform. The command files, the
+# patches and the documents are compiled into the binary or compared by checks, so they must be the
+# same bytes everywhere.
+* text=auto eol=lf
+
+# The pinned document must stay byte-identical to upstream, so that its checksum in pin.json holds.
+crates/rbx-web/spec/openapi.json -text linguist-generated=true
+docs/coverage.md linguist-generated=true
