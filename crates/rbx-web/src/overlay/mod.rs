@@ -301,6 +301,10 @@ const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../overlays/config-revision-skip-does-not-page.yml"),
     ),
     (
+        "badge-reads-need-no-key.yml",
+        include_str!("../../overlays/badge-reads-need-no-key.yml"),
+    ),
+    (
         "conditional-rule-empty-is-dropped.yml",
         include_str!("../../overlays/conditional-rule-empty-is-dropped.yml"),
     ),

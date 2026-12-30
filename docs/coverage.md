@@ -84,10 +84,14 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `DELETE apis/cloud/v2/universes/{universe_id}/memory-store/sorted-maps/{sorted_map_id}/items/{item_id}` | ✅ key | documented | Delete Memory Store Sorted Map Item |
 | `DELETE apis/cloud/v2/universes/{universe_id}/ordered-data-stores/{ordered_data_store_id}/scopes/{scope_id}/entries/{entry_id}` | ✅ key | documented | Delete Ordered Data Store Entry |
 | `DELETE apis/cloud/v2/universes/{universe}/memory-store/hash-maps/{hash-map}/items/{item}` | ✅ key | documented | Delete Memory Store Hash Map Item |
+| `DELETE apis/commerce/v1/experiences/{experienceId}/commerce-products/{commerceProductId}` | ✅ key | documented | Archive a commerce product for an experience. |
 | `DELETE apis/creator-configs-public-api/v1/configs/universes/{universeId}/repositories/{repository}/draft` | ✅ key | documented | Resets (deletes) the current draft. |
 | `DELETE apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/experiments/{experimentId}` | ✅ key | documented | Discards an experiment. |
 | `DELETE apis/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries/entry` | ✅ key | documented | Delete entry. |
+| `DELETE apis/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}` | ✅ key | documented | Stop a GameServer. For a few seconds after create, this can return 404 while the server registers; retry with backoff for up to a minute. |
+| `DELETE apis/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers/{jobId}` | ✅ key | documented | Stop a GameServer. For a few seconds after create, this can return 404 while the server registers; retry with backoff for up to a minute. |
 | `DELETE apis/log-attribute-http-service/v1/universe-regexes/{id}` | ✅ key | documented | Deletes a universe regex. |
+| `DELETE apis/look-api/v1/looks/{lookId}` | ✅ key | documented | Deletes a look. |
 | `DELETE apis/matchmaking-api/v1/matchmaking/player-attribute/{attributeId}` | ✅ key | documented | Delete the PlayerAttributeDefinition specified by attributeId. |
 | `DELETE apis/matchmaking-api/v1/matchmaking/scoring-configuration/place/{placeId}` | ✅ key | documented | Removes the matchmaking scoring configuration for a place. |
 | `DELETE apis/matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}` | ✅ key | documented | Deletes a matchmaking scoring configuration. |
@@ -95,10 +99,15 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `DELETE apis/matchmaking-api/v1/matchmaking/server-attribute/{attributeId}` | ✅ key | documented | Delete the ServerAttributeDefinition specified by attributeId. |
 | `DELETE apis/matchmaking-api/v1/matchmaking/universe/{universeId}/start-place` | 🍪 cookie | documented | Deletes the start place override for a universe. |
 | `DELETE apis/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries/{entry}` | ✅ key | documented | Delete Ordered Data Store Entry |
+| `DELETE apis/preset-chat/v2/creator/universe/{universeId}/preset-chat` | ✅ key | documented | Reverts the universe to Roblox default presets. Transitions the most recent PUBLISHED version to REVOKED_DEFAULT_RESET and clears isLive. |
 | `DELETE apis/service-efficiency-api/v1/payment_profiles/users/{userId}` | ✅ key | documented | Operation to Delete a Payment Profile for a User. |
+| `DELETE apis/studio-user-data-api/beta-feature` | ✅ key | documented | Deletes multiple beta features by their names |
+| `DELETE apis/studio-user-data-api/plugin-metadata` | ✅ key | documented | Clears all user plugin metadata |
+| `DELETE apis/studio-user-data-api/plugin-metadata/{pluginAssetId}` | ✅ key | documented | Removes a specific plugin metadata |
 | `DELETE apis/thumbnail-personalization-api/v1/universes/{universeId}/thumbnails` | ✅ key | documented | Deletes homepage thumbnails from a universe. |
 | `DELETE apis/toolbox-service/v1/saves` | ✅ key | documented | Deletes a save. |
 | `DELETE apis/virtual-events/v3/game-events/{eventId}` | ✅ key | documented | Permanently delete an existing game event. Returns 204 No Content on success. Permission is enforced via an explicit pre-check: callers that can read but not edit receive 403; callers that cannot read receive 404. |
+| `DELETE apis/webhook-configuration/v1/webhooks/{webhookConfigurationId}` | ✅ key | documented | Delete a webhook. |
 | `GET apis/ads-management/v1/advertisable-universes` | ✅ key | documented | List advertisable universes |
 | `GET apis/ads-management/v1/billing-accounts` | ✅ key | documented | List billing accounts |
 | `GET apis/ads-management/v1/billing-accounts/{id}` | ✅ key | documented | Get a billing account |
@@ -110,6 +119,14 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET apis/ads-management/v1/campaigns/{id}` | ✅ key | documented | Get a campaign |
 | `GET apis/ads-management/v1/creatives` | ✅ key | documented | List creatives |
 | `GET apis/ads-management/v1/creatives/{id}` | ✅ key | documented | Get a creative |
+| `GET apis/affiliate-links/v1/groups/{groupId}/eligibility` | ✅ key | documented | Get the eligibility status of a group |
+| `GET apis/affiliate-links/v1/groups/{groupId}/links` | ✅ key | documented | List the links for the given request owned by group : paginated |
+| `GET apis/affiliate-links/v1/groups/{groupId}/links/metadata` | ✅ key | documented | Get the metadata pertaining to the group |
+| `GET apis/affiliate-links/v1/links` | ✅ key | documented | List the links for the given request owned by user : paginated |
+| `GET apis/affiliate-links/v1/links/metadata` | ✅ key | documented | Get the metadata pertaining to the user |
+| `GET apis/affiliate-links/v1/links/requirements` | ✅ key | documented | Get the outstanding requirements for the user being eligible for the affiliate program |
+| `GET apis/affiliate-links/v1/links/resolve` | ✅ key | documented | Resolve Affiliate link by referral code. |
+| `GET apis/affiliate-links/v1/universes/{universeId}/eligibility` | ✅ key | documented | Get the eligibility status of a universe for audience expansion |
 | `GET apis/analytics-alert-control-plane/v1/resource/{resourceType}/id/{resourceId}/alerts` | ✅ key | documented | Returns the alert configurations for a resource. Optionally filter by alert IDs, firing status, severity, or metric name. |
 | `GET apis/analytics-alert-control-plane/v1/resource/{resourceType}/id/{resourceId}/alerts/incidents` | ✅ key | documented | Returns alert incidents for a resource whose active window overlaps the specified time range. An incident is included if it was open at any point between `startTime` and `endTime`. |
 | `GET apis/analytics-custom-dashboards/v1/universes/{universeId}/custom-dashboards` | ✅ key | documented | Lists dashboard metadata for a universe. |
@@ -120,10 +137,15 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET apis/analytics-query-api/v1/universes/{universeId}/operations/metrics/{operationId}` | ✅ key | documented | Retrieves the result of a long-running metrics query operation. |
 | `GET apis/asset-delivery-api/v1/assetId/{assetId}` | ✅ key | documented | Retrieves an asset by its ID with OpenCloud auth. |
 | `GET apis/asset-delivery-api/v1/assetId/{assetId}/version/{versionNumber}` | ✅ key | documented | Retrieves an asset by its ID and version number with OpenCloud auth. |
+| `GET apis/asset-metadata-retrieval-service/v1/audio/metadata` | ✅ key | documented | Gets audio metadata for the given asset ids. |
 | `GET apis/assets/v1/assets/{assetId}` | ✅ key | probed | Retrieve specific asset metadata. Include the `readMask` parameter for additional asset metadata. |
 | `GET apis/assets/v1/assets/{assetId}/versions` | ✅ key | documented | List Asset Versions of an Asset |
 | `GET apis/assets/v1/assets/{assetId}/versions/{versionNumber}` | ✅ key | documented | Get Asset Version |
 | `GET apis/assets/v1/operations/{operationId}` | ✅ key | documented | Get the result of an asset creation or update. |
+| `GET apis/brand-platform/v1/brand-metadata/creator/account-info` | ✅ key | documented | Get creator account info. |
+| `GET apis/brand-platform/v1/brand-metadata/creator/contact-info` | ✅ key | documented | Get creator contact information. |
+| `GET apis/brand-platform/v1/brand-metadata/creator/invoice-readiness` | ✅ key | documented | Get creator invoice readiness without returning account or contact details. |
+| `GET apis/catalog-api/v1/favorites/users/{userId}/favorites/{assetTypeId}/assets` | ✅ key | documented | Lists the marketplace assets favorited by a given user with the given assetTypeId. |
 | `GET apis/cloud-authentication/v1/scopes` | ✅ key | documented | Gets the current scope-centric (v2) configuration, mainly for the UI. |
 | `GET apis/cloud/v2/creator-store-products/{creator_store_product_id}` | ✅ key | documented | Get Creator Store Product |
 | `GET apis/cloud/v2/groups/{group_id}` | ✅ key | documented | Get Group |
@@ -134,10 +156,17 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET apis/cloud/v2/groups/{group_id}/memberships` | ✅ key | documented | List Group Memberships |
 | `GET apis/cloud/v2/groups/{group_id}/roles` | ✅ key | documented | List Group Roles |
 | `GET apis/cloud/v2/groups/{group_id}/roles/{role_id}` | ✅ key | documented | Get Group Role |
+| `GET apis/cloud/v2/notification-opt-in` | ✅ key | documented | Get User Notification Opt-In |
+| `GET apis/cloud/v2/notifications` | ✅ key | documented | List Scheduled Notifications |
 | `GET apis/cloud/v2/universes/{universeId}` | ✅ key | probed | Get Universe |
 | `GET apis/cloud/v2/universes/{universeId}/places/{placeId}` | ✅ key | probed | Get Place |
+| `GET apis/cloud/v2/universes/{universeId}/places/{placeId}/user-restrictions` | ✅ key | documented | List User Restrictions |
+| `GET apis/cloud/v2/universes/{universeId}/places/{placeId}/user-restrictions/{userRestrictionId}` | ✅ key | documented | Get User Restriction |
 | `GET apis/cloud/v2/universes/{universeId}/secrets` | ✅ key | probed | List Secrets |
 | `GET apis/cloud/v2/universes/{universeId}/secrets/public-key` | ✅ key | documented | Get Public Key |
+| `GET apis/cloud/v2/universes/{universeId}/user-restrictions` | ✅ key | documented | List User Restrictions |
+| `GET apis/cloud/v2/universes/{universeId}/user-restrictions/{userRestrictionId}` | ✅ key | documented | Get User Restriction |
+| `GET apis/cloud/v2/universes/{universeId}/user-restrictions:listLogs` | ✅ key | documented | List User Restriction Logs |
 | `GET apis/cloud/v2/universes/{universe_id}/data-stores` | ✅ key | documented | List Data Stores |
 | `GET apis/cloud/v2/universes/{universe_id}/data-stores/{data_store_id}/entries` | ✅ key | documented | List Data Store Entries |
 | `GET apis/cloud/v2/universes/{universe_id}/data-stores/{data_store_id}/entries/{entry_id}` | ✅ key | documented | Get Data Store Entry |
@@ -154,14 +183,9 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET apis/cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}` | ✅ key | documented | Get Instance |
 | `GET apis/cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}/operations/{operation_id}` | ✅ key | documented | Get Update Instance Operation |
 | `GET apis/cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}:listChildren` | ✅ key | documented | List Instance Children |
-| `GET apis/cloud/v2/universes/{universe_id}/places/{place_id}/user-restrictions` | ✅ key | documented | List User Restrictions |
-| `GET apis/cloud/v2/universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}` | ✅ key | documented | Get User Restriction |
 | `GET apis/cloud/v2/universes/{universe_id}/places/{place_id}/versions/{version_id}/luau-execution-sessions/{luau_execution_session_id}/tasks/{task_id}` | ✅ key | documented | Get Luau Execution Session Task |
 | `GET apis/cloud/v2/universes/{universe_id}/places/{place_id}/versions/{version_id}/luau-execution-sessions/{luau_execution_session_id}/tasks/{task_id}/logs` | ✅ key | documented | List Luau Execution Session Task Logs |
 | `GET apis/cloud/v2/universes/{universe_id}/subscription-products/{subscription_product_id}/subscriptions/{subscription_id}` | ✅ key | documented | Get Subscription |
-| `GET apis/cloud/v2/universes/{universe_id}/user-restrictions` | ✅ key | documented | List User Restrictions |
-| `GET apis/cloud/v2/universes/{universe_id}/user-restrictions/{user_restriction_id}` | ✅ key | documented | Get User Restriction |
-| `GET apis/cloud/v2/universes/{universe_id}/user-restrictions:listLogs` | ✅ key | documented | List User Restriction Logs |
 | `GET apis/cloud/v2/universes/{universe}/memory-store/hash-maps/{hash-map}/items` | ✅ key | documented | List Keys |
 | `GET apis/cloud/v2/universes/{universe}/memory-store/hash-maps/{hash-map}/items/{item}` | ✅ key | documented | Get Memory Store Hash Map Item |
 | `GET apis/cloud/v2/users/{user_id}` | ✅ key | documented | Get User |
@@ -169,6 +193,20 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET apis/cloud/v2/users/{user_id}/inventory-items` | ✅ key | documented | List Inventory Items |
 | `GET apis/cloud/v2/users/{user_id}/operations/{operation_id}` | ✅ key | documented | Get User Thumbnail Generation Operation |
 | `GET apis/cloud/v2/users/{user_id}:generateThumbnail` | ✅ key | documented | Generate User Thumbnail |
+| `GET apis/commerce/v1/experiences/{experienceId}/commerce-products` | ✅ key | documented | List commerce products for an experience. |
+| `GET apis/commerce/v1/experiences/{experienceId}/commerce-products/virtual-benefits/{assetId}` | ✅ key | documented | Get the details of a virtual benefit by asset id. |
+| `GET apis/content-quality-api/v1/universes/{universeId}/quality-status` | ✅ key | documented |  |
+| `GET apis/content-quality-api/v1/universes/{universeId}/thumbnails` | ✅ key | documented |  |
+| `GET apis/content-safety/v1/places/{assetId}/safety-status` | ✅ key | documented | Retrieves the safety status of a place. Requires edit permission on the place's universe. |
+| `GET apis/core-content/v1/allowlist-self-enrollment-eligibility` | ✅ key | documented | Checks whether a universe is eligible for self-enrollment in the Core Content allowlist. The universe must not already have an active universe bypass, expedited bypass, or expedited deposit. The acting user must be the resolved owner or have publish / view-analytics access. Eligibility follows the resolved owner user id (user owner, or group owner for group universes). |
+| `GET apis/core-content/v1/creator-eligibility/{userId}` | ✅ key | documented | Get the eligibility status of a single creator. |
+| `GET apis/core-content/v1/metadata` | ✅ key | documented | Gets public transaction fee metadata from current settings. |
+| `GET apis/core-content/v1/transaction/{universeId}/status` | ✅ key | documented | Gets transaction status for the acting creator and universe. |
+| `GET apis/core-content/v1/universe-eligibility/{universeId}/creator-eligibility` | ✅ key | documented | Get the creator eligibility for the owner of a universe. Requires either GranularEdit access or ViewAnalytics access on the universe for the acting user. |
+| `GET apis/core-content/v2/universe/{universeId}/age-estimation-status` | ✅ key | documented | Gets whether the universe owner's AMP age estimation (FAE) is verified and whether they can invite playtesters. Requires publish access or analytics view access on the universe. |
+| `GET apis/core-content/v2/universe/{universeId}/audience-reach` | ✅ key | documented | Gets the effective audience reach for a universe. |
+| `GET apis/core-content/v2/universe/{universeId}/chip-status` | ✅ key | documented | Gets the playability and audience chip status for a universe. |
+| `GET apis/core-content/v2/user/{userId}/publish-permissions` | ✅ key | documented | Gets backend-derived publish permissions for a creator. |
 | `GET apis/creator-configs-public-api/v1/configs/universes/{universeId}/repositories/{repository}` | ✅ key | probed | Gets published config values without metadata. |
 | `GET apis/creator-configs-public-api/v1/configs/universes/{universeId}/repositories/{repository}/draft` | ✅ key | documented | Gets the current draft. |
 | `GET apis/creator-configs-public-api/v1/configs/universes/{universeId}/repositories/{repository}/full` | ✅ key | documented | Gets full config with metadata. |
@@ -177,22 +215,69 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/experiments/{experimentId}` | ✅ key | probed | Gets an experiment by ID. |
 | `GET apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/experiments/{experimentId}/stats` | ✅ key | documented | Gets diagnostic stats for an experiment. |
 | `GET apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/operations/{operationId}` | ✅ key | documented | Gets the status of an experiment async operation. |
+| `GET apis/creator-devex-data-service/v1/devexEligibleRobux` | ✅ key | documented | GetDevexEligibleRobux for authenticated user. This data is delayed due to needing redshift data via powerhouse and frost |
+| `GET apis/creator-notifications/v1/creator-stream-notifications/users/{userId}/notifications` | ✅ key | documented | Gets creator notifications for a user. |
+| `GET apis/creator-recommended-events-api/v1/live-stats/universes/{universeId}` | ✅ key | documented | GetLiveEvents gets the most recent events of an event type for a universe. |
+| `GET apis/creator-transparency-service/v1/restriction` | ✅ key | documented | GetRestriction |
+| `GET apis/creator-updates-api/v1/changelog/posts` | ✅ key | documented | Fetches a paginated changelog feed. tag optionally narrows the result to posts carrying that tag. lang selects the language variant (defaults to `en_us`); see CreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set. |
+| `GET apis/creator-updates-api/v1/changelog/posts/pinned` | ✅ key | documented | Fetches the ordered list of pinned changelog posts. Returns an empty list when nothing is pinned or the pinned-posts cache is cold. lang selects the language variant (defaults to `en_us`); see CreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set. |
+| `GET apis/creator-updates-api/v1/changelog/posts/{id}` | ✅ key | documented | Fetches a single changelog post by ID. lang selects the language variant (defaults to `en_us`); see CreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set. |
 | `GET apis/datastores/v1/universes/{universeId}/standard-datastores` | ✅ key | documented | List data stores in an experience |
 | `GET apis/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries` | ✅ key | documented | List entries |
 | `GET apis/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries/entry` | ✅ key | documented | Get entry. |
 | `GET apis/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries/entry/versions` | ✅ key | documented | List entry versions |
 | `GET apis/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries/entry/versions/version` | ✅ key | documented | Get entry version. |
+| `GET apis/developer-products/v1/universes/{universeId}/gifting-trading` | ✅ key | documented | Get gifting/trading status for a universe. |
 | `GET apis/developer-products/v2/universes/{universeId}/developer-products/creator` | ✅ key | documented | List developer products by universe with configuration details |
 | `GET apis/developer-products/v2/universes/{universeId}/developer-products/{productId}/creator` | ✅ key | probed | Get developer product with configuration details |
+| `GET apis/doc-site/v2/feeds` | ✅ key | documented | Returns mixed content feeds for a surface. |
+| `GET apis/experience-guidelines-service/v1beta1/countries` | ✅ key | documented | Gets all country names. |
+| `GET apis/experience-guidelines-service/v1beta1/creator-controls-age-restriction/{universeId}` | ✅ key | documented | Gets the creator controls age restriction for an experience. |
+| `GET apis/experience-guidelines-service/v1beta1/creator-controls-geo-restriction/{universeId}` | ✅ key | documented | Gets the creator controls geo restriction for an experience. |
+| `GET apis/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions` | ✅ key | documented | Get developer subscription products for a universe. |
+| `GET apis/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/permission` | ✅ key | documented | Get the developer subscription permission for the requesting user. |
+| `GET apis/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/prices` | ✅ key | documented | Gets the USD prices per price tier. |
+| `GET apis/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/{subscriptionProductId}` | ✅ key | documented | Get an existing developer subscription product by id. |
+| `GET apis/fiat-paid-access-service/v1/payout/account-status` | ✅ key | documented |  |
+| `GET apis/fiat-paid-access-service/v1/product/prices` | ✅ key | documented |  |
+| `GET apis/fiat-paid-access-service/v1/product/seller` | ✅ key | documented |  |
+| `GET apis/fiat-paid-access-service/v1/purchase/list` | ✅ key | documented |  |
+| `GET apis/fiat-paid-access-service/v1/purchase/refund-eligibility` | ✅ key | documented |  |
+| `GET apis/game-passes/v1/game-passes/universes/{universeid}/sales-limit` | ✅ key | documented | Checks if a game pass can be put on sale |
+| `GET apis/game-passes/v1/metadata` | ✅ key | documented | Get request to fetch metadata on the service |
 | `GET apis/game-passes/v1/universes/{universeId}/game-passes/creator` | ✅ key | documented | List game passes by universe with configuration details |
 | `GET apis/game-passes/v1/universes/{universeId}/game-passes/{gamePassId}/creator` | ✅ key | probed | Get game pass with configuration details |
+| `GET apis/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers` | ✅ key | documented | List active GameServers for a place, optionally scoped to a specific place version. Paginated: pass the previous response's `nextPageToken` back as `pageToken` until it is absent. |
+| `GET apis/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}` | ✅ key | documented | Get a GameServer by ID. For a few seconds after create, this can return 404 while the server registers; retry with backoff for up to a minute. |
+| `GET apis/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks` | ✅ key | documented | List a GameServer's tasks, optionally filtered by status (`?filter=status=="QUEUED"`, the same `==` grammar as list-clients; `?filter=status=QUEUED` is also accepted). Paginated: pass the previous response's `nextPageToken` back as `pageToken` until it is absent. Returns task metadata only (no script or output). |
+| `GET apis/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks/{taskId}` | ✅ key | documented | Get a script task by ID |
+| `GET apis/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks/{taskId}/logs` | ✅ key | documented | Get logs for a script task |
+| `GET apis/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers` | ✅ key | documented | List active GameServers for a place, optionally scoped to a specific place version. Paginated: pass the previous response's `nextPageToken` back as `pageToken` until it is absent. |
+| `GET apis/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers/{jobId}` | ✅ key | documented | Get a GameServer by ID. For a few seconds after create, this can return 404 while the server registers; retry with backoff for up to a minute. |
+| `GET apis/game-update-notifications/v1/history/{universeId}` | ✅ key | documented | Retrieves historical records of game update messages. |
+| `GET apis/gameserver-datamodel-dumps/v1/crash-dumps` | ✅ key | documented | List crash dumps |
+| `GET apis/gameserver-datamodel-dumps/v1/crash-dumps/{dump_id}` | ✅ key | documented | Get a specific crash dump |
 | `GET apis/log-attribute-http-service/v1/universe-regexes` | ✅ key | documented | Lists the universe regexes for a universe that have the given status. |
+| `GET apis/look-api/v1/groups/{curatorGroupIdString}/looks/{lookType}` | ✅ key | documented | Lists the looks of one type that a group created. |
+| `GET apis/look-api/v1/looks/{lookId}/favorite` | ✅ key | documented | Gets whether the signed-in user has favorited a look. |
+| `GET apis/look-api/v1/users/{curatorUserIdString}/looks` | ✅ key | documented | Lists the avatar looks that a user created. |
+| `GET apis/look-api/v1/users/{curatorUserIdString}/looks/{lookType}` | ✅ key | documented | Lists the looks of one type that a user created. |
+| `GET apis/look-api/v2/looks/by-outfit/{outfitId}` | ✅ key | documented | Gets the details of the look made from an outfit. |
+| `GET apis/look-api/v2/looks/{LookId}` | ✅ key | documented | Gets a look's details: its name, description, items and prices. |
+| `GET apis/marketplace-fiat-service/v1/purchaser/payments` | ✅ key | documented |  |
+| `GET apis/marketplace-fiat-service/v1/purchaser/report/payments` | ✅ key | documented |  |
+| `GET apis/marketplace-fiat-service/v1/seller/balance` | ✅ key | documented |  |
+| `GET apis/marketplace-fiat-service/v1/seller/payments` | ✅ key | documented |  |
+| `GET apis/marketplace-fiat-service/v1/seller/payouts` | ✅ key | documented |  |
+| `GET apis/marketplace-fiat-service/v1/seller/payouts-total` | ✅ key | documented |  |
+| `GET apis/marketplace-fiat-service/v1/seller/products/{productType}` | ✅ key | documented |  |
+| `GET apis/marketplace-fiat-service/v1/seller/report/payments` | ✅ key | documented |  |
 | `GET apis/marketplace-publishing-requirements-api/v1/requirements` | ✅ key | documented | Gets publishing and pricing requirements for a given CreatorStore product and Creator |
 | `GET apis/matchmaking-api/v1/client-status` | ✅ public | documented | Get the client-status |
 | `GET apis/matchmaking-api/v1/game-instances/get-update-status` | 🍪 cookie | documented | Get the rollout status of an update |
 | `GET apis/matchmaking-api/v1/matchmaking/player-attributes/{universeId}` | ✅ key | probed | List all PlayerAttributeDefinitions of a universe. |
-| `GET apis/matchmaking-api/v1/matchmaking/scoring-configuration/default-weights` | ✅ key | documented |  |
-| `GET apis/matchmaking-api/v1/matchmaking/scoring-configuration/generate-mock-servers` | ✅ key | documented |  |
+| `GET apis/matchmaking-api/v1/matchmaking/scoring-configuration/default-weights` | ✅ key | documented | Gets the default weights for matchmaking scoring signals. |
+| `GET apis/matchmaking-api/v1/matchmaking/scoring-configuration/generate-mock-servers` | ✅ key | documented | Generates mock servers with random matchmaking signal values. |
 | `GET apis/matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}` | ✅ key | probed | Updates a matchmaking scoring configuration. |
 | `GET apis/matchmaking-api/v1/matchmaking/scoring-configurations/{universeId}` | ✅ key | probed | List all matchmaking scoring configurations for a universe. |
 | `GET apis/matchmaking-api/v1/matchmaking/scoring-configurations/{universeId}/places` | ✅ key | probed | List all places with a matchmaking scoring configuration for a universe. |
@@ -203,16 +288,24 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET apis/notifications/v1/developer-analytics/get-notifs-analytics` | ✅ key | documented | Gets notification analytics for an experience over a date range. |
 | `GET apis/notifications/v1/developer-configuration/experience-notification` | ✅ key | probed | Gets a notification string by ID. |
 | `GET apis/notifications/v1/developer-configuration/experience-notifications-list` | ✅ key | documented | Lists the notification strings for an experience. |
-| `GET apis/oauth/v1/scopes` | ✅ key | documented |  |
+| `GET apis/oauth/v1/scopes` | ✅ key | documented | Gets OpenID Connect and Open Cloud scopes that a user can add as allowed scopes for applications. |
 | `GET apis/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries` | ✅ key | documented | List Ordered Data Store Entries |
 | `GET apis/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries/{entry}` | ✅ key | documented | Get Ordered Data Store Entry |
 | `GET apis/ownership-transfer/v1/transfers/resource/group/{groupId}/eligibility` | ✅ key | documented |  |
 | `GET apis/ownership-transfer/v1/users/permissibleGroups` | ✅ key | documented | List of group ids that this user has granular publish for |
+| `GET apis/packages-api/v1/packages/assets/{assetId}/versions/notes` | ✅ key | documented | Gets the package version notes for an asset. Can retrieve notes for all versions or specific versions. |
+| `GET apis/packages-api/v1/universes/{universeId}/packages` | ✅ key | documented | Gets all existing packages, which the current user can access (with UseView permission) in a universe. |
 | `GET apis/place-version-history-api/v1/{placeId}/contributors` | ✅ key | documented | Endpoint used to fetch all previous contributors of a place. |
 | `GET apis/place-version-history-api/v1/{placeId}/history` | ✅ key | probed | Endpoint used to get place versions, using various filters |
 | `GET apis/player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{assetId}` | ✅ key | documented | Returns channel information for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. |
 | `GET apis/player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{assetId}/reviews` | ✅ key | documented | Returns reviews for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. |
 | `GET apis/player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{assetId}/reviews/export` | ✅ key | documented | Returns a csv file player to creator feedback. |
+| `GET apis/preset-chat/v2/creator/universe/{universeId}/preset-chat` | ✅ key | documented | Returns the current preset chat state for a universe, including overall status and per-preset statuses. Used by Creator Hub to render the preset management UI. |
+| `GET apis/price-experimentation-api/v2/universes/{universeId}/experiments/{experimentId}/product-details` | ✅ key | documented | Returns fully hydrated product details for an experiment, resolving legacy target IDs to actual product identifiers and enriching with metadata. |
+| `GET apis/price-experimentation-api/v2/universes/{universeId}/experiments/{experimentId}/summary` | ✅ key | documented | Returns a result summary for an experiment. |
+| `GET apis/research-api/v1/research/query/{job_id}` | ✅ key | documented | Get a researcher query's status |
+| `GET apis/research-api/v1/research/query/{job_id}/result` | ✅ key | documented | Get a researcher query's result |
+| `GET apis/research-api/v1/researcher/roles` | ✅ key | documented | Get the caller's researcher-role grants |
 | `GET apis/server-management/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/client-sessions/{sessionId}/logs` | ✅ key | documented | Lists client log entries emitted during a play session on a game server. |
 | `GET apis/server-management/v1/universes/{universeId}/places/{placeId}/game-servers:filter-options` | ✅ key | documented | Gets available filter options for game servers. |
 | `GET apis/server-management/v1/universes/{universeId}/places/{placeId}/versions/{versionNumber}/game-servers` | ✅ key | documented | Lists game servers for a specific place version. |
@@ -233,44 +326,66 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET apis/service-efficiency-api/v1/payment_profiles/users/{userId}` | ✅ key | documented | Operation to List Payment Profiles of a User. |
 | `GET apis/service-efficiency-api/v1/payment_profiles/users/{userId}/service_efficiency` | ✅ key | documented | Operation to Get the Service Efficiency Payment Method for a User. |
 | `GET apis/service-efficiency-api/v1/usages/universes/{universeId}` | ✅ key | documented | Returns the live monthly free-tier usage for a universe, used by the Service Unlock page. Wraps the cloud-pricing-billing `GetConsumerFreeTierUsage` RPC. |
+| `GET apis/shops-api/v1/shops` | ✅ key | documented | Returns a list of shops for the given scope. |
+| `GET apis/shops-api/v1/shops/{shopId}/creator` | ✅ key | documented | Returns the creator-facing shop configuration for a given shop. |
+| `GET apis/shops-api/v1/shops/{shopId}/items/creator` | ✅ key | documented | Returns a paginated list of products in a shop. |
+| `GET apis/studio-plugin-api/v1/plugins` | ✅ key | documented | Gets plugin details by ids. |
+| `GET apis/studio-user-data-api/beta-feature` | ✅ key | documented | Lists all of the beta features from the DB for the user |
+| `GET apis/studio-user-data-api/beta-feature-metadata` | ✅ key | documented | Gets the BetaFeature metadata from the database. |
+| `GET apis/studio-user-data-api/plugin-metadata` | ✅ key | documented | List all the plugin metadata from the database. |
+| `GET apis/studio-user-settings/plugin-permissions` | ✅ key | documented | Get all plugin permissions for a user and a specified plugin permission type. If permissionType is not specified, the default permission type returned will be ScriptInjection for backwards compatability. |
+| `GET apis/studio-user-settings/plugin-permissions/types` | ✅ key | documented | Get plugin permissions for a user and plugin. If permissionType is not specified, retrieve all plugin permission types for the plugin. Otherwise, only retrieve plugin permissions for the plugin and the specified plugin permission type. |
+| `GET apis/studio-user-settings/plugin-permissions/v2/plugins` | ✅ key | documented | Get all plugin permissions for a user and a specified plugin permission type. If permissionType is not specified, the default permission type returned will be ScriptInjection for backwards compatability. |
+| `GET apis/studio-user-settings/plugin-permissions/{pluginId}` | ✅ key | documented | Get plugin permissions for a user and plugin. If permissionType is not specified, retrieve all plugin permission types for the plugin. Otherwise, only retrieve plugin permissions for the plugin and the specified plugin permission type. |
+| `GET apis/studio-user-settings/v1/user/studiodata/{clientKey}` | ✅ key | documented | Get studio user data for a user and the clientKey. |
+| `GET apis/teamcreate/v1/MultiGetUniversesActiveSessionMembers` | ✅ key | documented | Invokes Roblox.TeamCreatePresence.Service.MultiGetUniversesActiveSessionMembersOperation operation. |
 | `GET apis/thumbnail-personalization-api/v1/universes/{universeId}/personalization` | ✅ key | documented | Gets a page of thumbnail personalization configurations for a universe. |
 | `GET apis/thumbnail-personalization-api/v1/universes/{universeId}/thumbnails` | ✅ key | probed | Gets a page of homepage thumbnails for a universe. |
 | `GET apis/thumbnail-personalization-api/v1/universes/{universeId}/thumbnails/uploads/status` | ✅ key | documented | Gets the processing status of homepage thumbnail upload operations. |
 | `GET apis/toolbox-service/v1/saves` | ✅ key | documented | Gets saves from a collection. |
+| `GET apis/toolbox-service/v1/voting/vote` | ✅ key | documented | Used to check if the vote exists |
 | `GET apis/toolbox-service/v2/assets/{id}` | ✅ key | documented | Get Creator Store Asset Details |
 | `GET apis/toolbox-service/v2/assets:search` | ✅ key | documented | Search Creator Store Assets |
+| `GET apis/toolbox-service/v2/home/configuration` | ✅ key | documented | Fetches the consolidated v2 home configuration: the frontend taxonomy tree (navigation, swimlanes, layout, and bottom-grid hints) from `Resources/SubcategoriesTaxonomyV2.jsonc`. Display names are localized for the requested locale. |
+| `GET apis/universe-analytics-insights/v2/universes/{universeId}/insights` | ✅ key | documented | Returns a paginated list of insights. |
+| `GET apis/universe-analytics-insights/v2/universes/{universeId}/insights/benchmark-scorecard` | ✅ key | documented | Returns the benchmark scorecard for a given metric. |
+| `GET apis/universe-analytics-insights/v2/universes/{universeId}/insights/{id}/detail` | ✅ key | documented | Returns detailed data for one insight. |
 | `GET apis/universe-performance-raqi/v1/events/logging/universe/{universeId}/log-details` | ✅ key | documented | Get logs based on message hash ids, keywords, placeVersions, start/end time. |
 | `GET apis/universe-session-metadata-service/v1/universes/{universeId}/places` | ✅ key | documented | Returns the places of a universe that have play sessions, each with the versions that were played. |
 | `GET apis/virtual-events/v3/game-events/{eventId}` | ✅ key | probed | Get a single game event by ID. Use `?fields=` to request a subset of fields; unknown field names return 400. |
 | `GET apis/virtual-events/v3/universes/{universeId}/game-events` | ✅ key | documented | List game events under a universe. Use `?fields=` to trim the response payload. Response is always 200 (empty list for unknown universe). |
-| `GET apis/vlop-api/v1/research/query/{job_id}` | ✅ key | documented | Get a researcher query's status |
-| `GET apis/vlop-api/v1/research/query/{job_id}/result` | ✅ key | documented | Get a researcher query's result |
-| `GET apis/vlop-api/v1/researcher/roles` | ✅ key | documented | Get the caller's researcher-role grants |
+| `GET apis/webhook-configuration/v1/groups/{groupId}/webhooks` | ✅ key | documented | List a group's webhooks. |
+| `GET apis/webhook-configuration/v1/universes/{universeId}/webhooks` | ✅ key | documented | Get request to get all webhook configurations for a universe (experience). |
+| `GET apis/webhook-configuration/v1/users/{userId}/webhooks` | ✅ key | documented | List a user's webhooks. |
+| `GET apis/webhook-configuration/v1/webhooks/{webhookConfigurationId}` | ✅ key | documented | Get information about a webhook. |
 | `PATCH apis/ads-management/v1/campaigns/{campaignId}/ads/{adId}` | ✅ key | documented | Toggle one ad on or off |
 | `PATCH apis/ads-management/v1/campaigns/{id}` | ✅ key | documented | Update a campaign |
 | `PATCH apis/ads-management/v1/creatives/{id}` | ✅ key | documented | Update a creative |
 | `PATCH apis/analytics-alert-control-plane/v1/resource/{resourceType}/id/{resourceId}/alerts/{alertId}` | ✅ key | documented | Updates an existing alert configuration. Only the fields included in the request body are changed; omitted fields retain their current values. |
 | `PATCH apis/analytics-custom-dashboards/v1/universes/{universeId}/custom-dashboards/{dashboardId}/metadata` | ✅ key | documented | Updates dashboard metadata. |
-| `PATCH apis/asset-permissions-api/v1/assets/permissions` | ✅ key | documented | Grant a subject permission to multiple assets. Authorization is required to grant permissions to the subject and asset IDs in the request. |
+| `PATCH apis/asset-permissions-api/v1/assets/permissions` | ✅ key | documented | Grant a subject permission to multiple assets (up to 50 assets per request). Provide either `requests` (recommended) or the deprecated `assetIds`, but not both. Authorization is required to grant permissions to the subject and asset IDs in the request. |
 | `PATCH apis/assets/v1/assets/{assetId}` | ✅ key | verified | Updates an asset with provided content and metadata. |
 | `PATCH apis/assets/v1/assets/{assetId}:multipartUpload` | ✅ key | documented | Starts a multipart upload operation to update assets. |
 | `PATCH apis/cloud/v2/creator-store-products/{creator_store_product_id}` | ✅ key | documented | Update Creator Store Product |
 | `PATCH apis/cloud/v2/groups/{group_id}/memberships/{membership_id}` | ✅ key | documented | Update Group Membership |
 | `PATCH apis/cloud/v2/universes/{universeId}` | ✅ key | verified | Update Universe |
 | `PATCH apis/cloud/v2/universes/{universeId}/places/{placeId}` | ✅ key | verified | Update Place |
+| `PATCH apis/cloud/v2/universes/{universeId}/places/{placeId}/user-restrictions/{userRestrictionId}` | ✅ key | documented | Update User Restriction |
 | `PATCH apis/cloud/v2/universes/{universeId}/secrets/{secretId}` | ✅ key | verified | Update Secret |
+| `PATCH apis/cloud/v2/universes/{universeId}/user-restrictions/{userRestrictionId}` | ✅ key | documented | Update User Restriction |
 | `PATCH apis/cloud/v2/universes/{universe_id}/data-stores/{data_store_id}/entries/{entry_id}` | ✅ key | documented | Update Data Store Entry |
 | `PATCH apis/cloud/v2/universes/{universe_id}/data-stores/{data_store_id}/scopes/{scope_id}/entries/{entry_id}` | ✅ key | documented | Update Data Store Entry |
 | `PATCH apis/cloud/v2/universes/{universe_id}/memory-store/sorted-maps/{sorted_map_id}/items/{item_id}` | ✅ key | documented | Update Memory Store Sorted Map Item |
 | `PATCH apis/cloud/v2/universes/{universe_id}/ordered-data-stores/{ordered_data_store_id}/scopes/{scope_id}/entries/{entry_id}` | ✅ key | documented | Update Ordered Data Store Entry |
 | `PATCH apis/cloud/v2/universes/{universe_id}/places/{place_id}/instances/{instance_id}` | ✅ key | documented | Update Instance |
-| `PATCH apis/cloud/v2/universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}` | ✅ key | documented | Update User Restriction |
-| `PATCH apis/cloud/v2/universes/{universe_id}/user-restrictions/{user_restriction_id}` | ✅ key | documented | Update User Restriction |
 | `PATCH apis/cloud/v2/universes/{universe}/memory-store/hash-maps/{hash-map}/items/{item}` | ✅ key | documented | Update Memory Store Hash Map Item |
 | `PATCH apis/creator-configs-public-api/v1/configs/universes/{universeId}/repositories/{repository}/draft` | ✅ key | documented | Partially updates the draft. |
 | `PATCH apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/experiments/{experimentId}` | ✅ key | documented | Updates an existing experiment. |
+| `PATCH apis/creator-settings/v1/notifications/settings` | ✅ key | documented | Update the Creator Notification preferences for the given user. |
 | `PATCH apis/developer-products/v2/universes/{universeId}/developer-products/{productId}` | ✅ key | verified | Update developer product |
+| `PATCH apis/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/{subscriptionProductId}` | ✅ key | documented | Update a developer subscription product. |
 | `PATCH apis/game-passes/v1/universes/{universeId}/game-passes/{gamePassId}` | ✅ key | verified | Update game pass |
+| `PATCH apis/look-api/v1/looks/{lookId}` | ✅ key | documented | Updates a look's name or description. |
 | `PATCH apis/matchmaking-api/v1/matchmaking/player-attribute/{attributeId}` | ✅ key | verified | Update the PlayerAttributeDefinition specified by attributeId. |
 | `PATCH apis/matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}` | ✅ key | verified | Updates a matchmaking scoring configuration. |
 | `PATCH apis/matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}/signals/{signalName}` | ✅ key | documented | Updates a matchmaking scoring configuration signal. |
@@ -278,6 +393,11 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `PATCH apis/matchmaking-api/v1/matchmaking/universe/{universeId}/start-place` | 🍪 cookie | documented | Turns the start place override for a universe on or off. A new override starts turned off. |
 | `PATCH apis/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries/{entry}` | ✅ key | documented | Update Ordered Data Store Entry |
 | `PATCH apis/service-efficiency-api/v1/configurations/universes/{universeId}` | ✅ key | documented | Operation to Update ConsumerConfiguration for a universe. |
+| `PATCH apis/studio-user-data-api/beta-feature` | ✅ key | documented | Updates beta features with partial updates |
+| `PATCH apis/studio-user-data-api/beta-feature-metadata` | ✅ key | documented | Adds BetaFeature Metadata to database. |
+| `PATCH apis/studio-user-data-api/plugin-metadata` | ✅ key | documented | Updates a plugin metadata with a partial update |
+| `PATCH apis/studio-user-data-api/plugin-metadata/batch` | ✅ key | documented | Batch add or update plugin metadata to database. |
+| `PATCH apis/studio-user-settings/v1/user/studiodata/{clientKey}` | ✅ key | documented | Creates or updates studio user data for a user and the clientKey. |
 | `PATCH apis/virtual-events/v3/game-events/{eventId}` | ✅ key | verified | Partially update a game event. Only fields present in the request body are changed; omitted or null fields are left unchanged. Empty body is a no-op and returns the current game event resource. |
 | `POST apis/ads-management/v1/audience-estimates` | ✅ key | documented | Estimate the addressable audience |
 | `POST apis/ads-management/v1/billing-accounts/{id}/ad-credit-conversions:preview` | ✅ key | documented | Preview a Robux-to-ad-credit conversion |
@@ -287,6 +407,8 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST apis/ads-management/v1/campaigns:validate` | ✅ key | documented | Validate a campaign without creating it |
 | `POST apis/ads-management/v1/creatives` | ✅ key | documented | Add an asset to the creative library |
 | `POST apis/ads-management/v1/performance-estimates` | ✅ key | documented | Create a performance estimate |
+| `POST apis/affiliate-links/v1/groups/{groupId}/links` | ✅ key | documented | Create a new affiliate link by Group |
+| `POST apis/affiliate-links/v1/links` | ✅ key | documented | Create a new affiliate link by User |
 | `POST apis/analytics-alert-control-plane/v1/resource/{resourceType}/id/{resourceId}/alerts` | ✅ key | documented | Creates a new alert configuration for a resource. |
 | `POST apis/analytics-benchmark/v1/universes/{universeId}/benchmarks` | ✅ key | documented | Returns daily benchmark percentiles for a metric, comparing a universe against other experiences on Roblox. |
 | `POST apis/analytics-custom-dashboards/v1/universes/{universeId}/custom-dashboard-documents/validate` | ✅ key | documented | Validates a candidate dashboard document. |
@@ -308,6 +430,7 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST apis/cloud/v2/groups/{group_id}/join-requests/{join_request_id}:decline` | ✅ key | documented | Decline Group Join Request |
 | `POST apis/cloud/v2/groups/{group_id}/memberships/{membership_id}:assignRole` | ✅ key | documented | Assign Role Group Membership |
 | `POST apis/cloud/v2/groups/{group_id}/memberships/{membership_id}:unassignRole` | ✅ key | documented | Unassign Role Group Membership |
+| `POST apis/cloud/v2/notifications/{notificationId}:cancel` | ✅ key | documented | Cancel Scheduled Notification |
 | `POST apis/cloud/v2/universes/{universeId}/secrets` | ✅ key | verified | Create Secret |
 | `POST apis/cloud/v2/universes/{universeId}:publishMessage` | ✅ key | documented | Publish Universe Message |
 | `POST apis/cloud/v2/universes/{universeId}:restartServers` | ✅ key | documented | Restart Universe Servers |
@@ -331,6 +454,11 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST apis/cloud/v2/universes/{universe}/memory-store/hash-maps/{hash-map}/items` | ✅ key | documented | Create Memory Store Hash Map Item |
 | `POST apis/cloud/v2/universes/{universe}/memory-store/hash-maps/{hash-map}/items:batchGet` | ✅ key | documented | Batch Get Memory Store Hash Map Items |
 | `POST apis/cloud/v2/users/{user_id}/notifications` | ✅ key | documented | Create User Notification |
+| `POST apis/commerce/v1/experiences/{experienceId}/commerce-products` | ✅ key | documented | Create a commerce product for an experience. |
+| `POST apis/commerce/v1/experiences/{experienceId}/commerce-products/{commerceProductId}/image` | ✅ key | documented | Updates image on a draft commerce product. |
+| `POST apis/core-content/v1/transaction/{universeId}` | ✅ key | documented | Creates or resumes the creator's deposit transaction for the given universe. |
+| `POST apis/core-content/v1/transaction/{universeId}/refund` | ✅ key | documented | Refunds the acting creator's current Pending/Charged transaction for the given universe. |
+| `POST apis/core-content/v1/universe-eligibility/batch` | ✅ key | documented | Batch get the eligibility status of multiple universes. |
 | `POST apis/creator-asset-tooling-api/v1/deep-copy` | ✅ key | documented | Creates a deep copy of an asset. |
 | `POST apis/creator-asset-tooling-api/v1/dependencies` | ✅ key | documented | Gets the dependencies for an asset. |
 | `POST apis/creator-asset-tooling-api/v1/status` | ✅ key | documented | Gets the status of an asset operation. |
@@ -341,11 +469,36 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/experiments/{experimentId}:schedule` | ✅ key | documented | Schedules an experiment to start at a future UTC time. |
 | `POST apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/experiments/{experimentId}:start` | ✅ key | documented | Starts an experiment immediately. |
 | `POST apis/creator-configs-public-api/v1/experimentation/universes/{universeId}/experiments:calculateMde` | ✅ key | documented | Calculates the Minimum Detectable Effect (MDE) for a prospective experiment. |
+| `POST apis/creator-settings/v1/notifications/settings` | ✅ key | documented | Get all Creator Notifications preferences organized by category and type. |
 | `POST apis/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries/entry` | ✅ key | documented | Set entry. |
 | `POST apis/datastores/v1/universes/{universeId}/standard-datastores/datastore/entries/entry/increment` | ✅ key | documented | Increment entry |
+| `POST apis/developer-products/v1/universes/{universeId}/gifting-trading` | ✅ key | documented | Set gifting/trading status for a universe. |
 | `POST apis/developer-products/v2/universes/{universeId}/developer-products` | ✅ key | verified | Create developer product |
+| `POST apis/developer-products/v2/universes/{universeId}/developer-products/creator:batchGet` | ✅ key | documented | Batch get developer product configs by product IDs |
+| `POST apis/event-subscription/v1/subscribe` | ✅ key | documented | subscribe user/client to a list of specific events (request size limited) |
+| `POST apis/event-subscription/v1/unsubscribe` | ✅ key | documented | unsubscribe user/client from a list of specific events (request size limited) |
+| `POST apis/event-subscription/v1/unsubscribe-client` | ✅ key | documented | unsubscribe a client from all events to which it is subscribed associated with the requesting user |
+| `POST apis/event-subscription/v1/unsubscribe-user` | ✅ key | documented | unsubscribe a user from all events to which they are subscribed |
+| `POST apis/experience-guidelines-api/experience-guidelines/get-age-recommendation` | ✅ key | documented | Gets the age recommendation for an experience. |
+| `POST apis/experience-guidelines-service/v1beta1/creator-controls-age-restriction/{universeId}` | ✅ key | documented | Saves the creator controls age restriction for an experience. |
+| `POST apis/experience-guidelines-service/v1beta1/creator-controls-geo-restriction/{universeId}` | ✅ key | documented | Saves the creator controls geo restriction for an experience. |
+| `POST apis/experience-guidelines-service/v2beta1/detailed-guidelines` | ✅ key | documented | Gets the detailed age guidelines for an experience. |
+| `POST apis/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/analytics` | ✅ key | documented | Get the developer subscriptions analytics for a universe. |
+| `POST apis/feedback-api/v1/feedback/create-localization` | ✅ key | documented | Ingest a new localization feedback event. This endpoint is necessary cause RCC does not support protobuf, thus can't use default CreateFeedback ep. |
+| `POST apis/game-passes/v1/game-passes/{gamePassId}:revokeOwnership` | ✅ key | documented | Post request to revoke a game pass from a user |
 | `POST apis/game-passes/v1/universes/{universeId}/game-passes` | ✅ key | verified | Create game pass |
+| `POST apis/game-passes/v1/universes/{universeId}/game-passes/creator:batchGet` | ✅ key | documented | Batch get game pass configs by their game pass ids |
+| `POST apis/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers` | ✅ key | documented | Create a new GameServer (provisions a game server instance). For `TEAM_CREATE`, no place version can be given and the create response reports `placeVersion` 0. Later gets and lists report the version server management currently reports for the server, which has been observed to stay at the version it opened with after Studio saves newer versions. The `versions/{n}` segment of the returned `path` follows it, so it differs from the create response's `versions/0`. Tasks submitted with an API key to a `TEAM_CREATE` server use the scopes on that key to authorize their calls to Roblox cloud services; see the task create endpoint for how scope forwarding works. |
+| `POST apis/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks` | ✅ key | documented | Submit a script task to a GameServer Authorization scope forwarding: a task submitted with an API key to a `TEAM_CREATE` server uses the scopes on that key to authorize its calls to Roblox cloud services, both calls made through `HttpService` and calls made by engine APIs that are backed by a Roblox cloud service. Engine API coverage starts with `SavePlaceAsync` (which needs the `universe:write` and `universe:publish` scopes) and will expand over time, so the calls an existing API key authorizes can grow without any change on your side. For example, if your API key also has the `universe.data-stores:write` scope, scripts run with it will be authorized to make mutating `DataStoreService` calls once coverage includes `DataStoreService`. Follow the principle of least privilege: give the API key you use here only the scopes you want forwarded to your scripts. Team Create tasks submitted with an API key need a user-owned API key. Tasks on `TEAM_TEST` servers don't forward scopes. |
+| `POST apis/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers` | ✅ key | documented | Create a new GameServer (provisions a game server instance). For `TEAM_CREATE`, no place version can be given and the create response reports `placeVersion` 0. Later gets and lists report the version server management currently reports for the server, which has been observed to stay at the version it opened with after Studio saves newer versions. The `versions/{n}` segment of the returned `path` follows it, so it differs from the create response's `versions/0`. Tasks submitted with an API key to a `TEAM_CREATE` server use the scopes on that key to authorize their calls to Roblox cloud services; see the task create endpoint for how scope forwarding works. |
+| `POST apis/game-update-notifications/v1/filter` | ✅ key | documented | Filters game update text. |
+| `POST apis/game-update-notifications/v1/publish/{universeId}` | ✅ key | documented | Publishes a new Game Update Notification for a Roblox.Platform.Universes.IUniverse universe. |
 | `POST apis/log-attribute-http-service/v1/universe-regexes` | ✅ key | documented | Creates a universe regex for a universe. |
+| `POST apis/look-api/v1/looks/create` | ✅ key | documented | Creates an avatar or makeup look. |
+| `POST apis/look-api/v1/looks/favorite/create` | ✅ key | documented | Adds a look to the signed-in user's favorites. |
+| `POST apis/look-api/v1/looks/favorite/delete` | ✅ key | documented | Removes a look from the signed-in user's favorites. |
+| `POST apis/look-api/v1/looks/preview` | ✅ key | documented | Previews the items and price of an avatar or makeup look without creating it. |
+| `POST apis/look-api/v1/looks/purchase-details` | ✅ key | documented | Gets the items and price for buying a set of avatar items as a look. |
 | `POST apis/matchmaking-api/v1/client-status` | ✅ public | documented | Set the client-status |
 | `POST apis/matchmaking-api/v1/game-instances/forecast-update` | 🍪 cookie | documented | Forecast the outcome of launching an update |
 | `POST apis/matchmaking-api/v1/game-instances/launch-update` | 🍪 cookie | documented | Launch a game update |
@@ -356,6 +509,10 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST apis/matchmaking-api/v1/matchmaking/scoring-configuration/{scoringConfigurationId}/signals` | ✅ key | verified | Creates a matchmaking scoring configuration signal. |
 | `POST apis/matchmaking-api/v1/matchmaking/server-attribute` | ✅ key | verified | Create a ServerAttributeDefinition. |
 | `POST apis/matchmaking-api/v1/matchmaking/universe/{universeId}/start-place` | 🍪 cookie | documented | Sets (creates or updates) the start place override for a universe. |
+| `POST apis/material-generation/v2/generate-material-async` | ✅ key | documented | Generates a material |
+| `POST apis/material-generation/v2/get-generated-material` | ✅ key | documented |  |
+| `POST apis/material-generation/v2/get-uploaded-material` | ✅ key | documented | Gets the upload status of operation |
+| `POST apis/material-generation/v2/upload-material-async` | ✅ key | documented | Uploads a material asynchronously |
 | `POST apis/messaging-service/v1/universes/{universeId}/topics/{topic}` | ✅ key | documented | Publish a cross-server message to a universe |
 | `POST apis/notifications/v1/developer-configuration/archive-notification` | ✅ key | documented | Archives a notification string. |
 | `POST apis/notifications/v1/developer-configuration/create-notification` | ✅ key | verified | Creates a notification string for an experience. |
@@ -368,35 +525,67 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST apis/ownership-transfer/v1/transfers/invalidTargets` | ✅ key | documented | Returns a list of creators that should be excluded as possible targets for a transfer for the given resource due to having been denied too recently |
 | `POST apis/ownership-transfer/v1/transfers/reject` | ✅ key | documented |  |
 | `POST apis/ownership-transfer/v1/transfers/resource` | ✅ key | documented |  |
-| `POST apis/place-annotations-service/v1/channel-preference` | ✅ key | documented |  |
-| `POST apis/place-annotations-service/v1/get-channel-preference` | ✅ key | documented |  |
-| `POST apis/place-annotations-service/v1/get-place-preference` | ✅ key | documented |  |
-| `POST apis/place-annotations-service/v1/place-preference` | ✅ key | documented |  |
+| `POST apis/packages-api/v1/canPublish` | ✅ key | documented | Check whether the user can publish an asset that contains the assetIds (textures/meshes) as dependencies. |
+| `POST apis/packages-api/v1/packages/assets/versions/metadata/get` | ✅ key | documented | Gets the package metadata for a list of versions of assets. Supports a maximum of 25 objects per request. |
+| `POST apis/packages-api/v1/packages/assets/versions/notes/get` | ✅ key | documented | Gets the package version notes for a list of versions of assets. Supports a maximum of 25 objects per request. |
+| `POST apis/packages-api/v1/packages/assets/{assetId}/versions/{assetVersionNumber}` | ✅ key | documented | Sets the package metadata for an asset version. This turns an assetversion into a package version. |
+| `POST apis/packages-api/v1/packages/version-note/{assetId}/versions/{assetVersionNumber}` | ✅ key | documented | Sets the package version note for an asset version. This turns an assetversion into a package version. |
+| `POST apis/packages-api/v1/places/{placeId}/packages` | ✅ key | documented | Adds symbolic links to a place with provided asset Ids of packages. If provided asset Ids already exist in the place, it will be unchanged. |
+| `POST apis/place-annotations-service/v1/channel-preference` | ✅ key | documented | Creates or updates the authenticated user's notification preference for an annotation thread. |
+| `POST apis/place-annotations-service/v1/get-channel-preference` | ✅ key | documented | Gets the authenticated user's notification preference for an annotation thread. |
+| `POST apis/place-annotations-service/v1/get-place-preference` | ✅ key | documented | Gets the authenticated user's annotation notification preference for a place. |
+| `POST apis/place-annotations-service/v1/place-preference` | ✅ key | documented | Creates or updates the authenticated user's annotation notification preference for a place. |
 | `POST apis/place-version-history-api/v1/{placeId}/version/{version}/notes` | ✅ key | documented | Endpoint used to modify the notes of a particular version for a place. |
 | `POST apis/player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{assetId}/reviews` | ✅ key | documented | Submit review controller for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. |
 | `POST apis/player-generated-reviews-service/v1/channels/experience-discovery-page/reviews/{reviewId}/report` | ✅ key | documented | Creates new report for specified review for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. |
+| `POST apis/preset-chat/v2/creator/universe/{universeId}/preset-chat/draft` | ✅ key | documented | Creates or updates a draft preset configuration for the universe. Full-replace model: if a DRAFT already exists it is overwritten; otherwise a new one is created. Blocks if a version is currently in PENDING_TRANSLATIONS or PENDING_SAFETY. |
+| `POST apis/preset-chat/v2/creator/universe/{universeId}/preset-chat/publish` | ✅ key | documented | Publishes the current DRAFT version, triggering translation and safety validation. Returns quickly — full validation is asynchronous. Rate-limited to 3 successful publishes per universe per 24 hours. |
+| `POST apis/price-experimentation-api/v2/universes/{universeId}/product-transaction-volumes:batchGet` | ✅ key | documented | Returns 30-day transaction volumes for a batch of products in a universe. |
+| `POST apis/profile-insights-api/v1/multiProfileInsights` | ✅ key | documented |  |
+| `POST apis/research-api/v1/research/query` | ✅ key | documented | Submit a researcher query |
 | `POST apis/server-management/v1/universes/{universeId}/restarts` | ✅ key | documented | Launch a game server restart for a universe. |
 | `POST apis/service-efficiency-api/v1/payment_profiles/users/{userId}` | ✅ key | documented | Operation to Create Payment Profile for a User. |
 | `POST apis/service-efficiency-api/v1/payments/groups/{groupId}` | ✅ key | documented | Operation to Submit a Manual Payment for a Group. |
 | `POST apis/service-efficiency-api/v1/payments/users/{userId}` | ✅ key | documented | Operation to Submit a Manual Payment for a User. |
+| `POST apis/studio-user-data-api/beta-feature` | ✅ key | documented | Adds beta feature to database. |
+| `POST apis/studio-user-data-api/beta-feature/initialize` | ✅ key | documented | Removes a specific plugin metadata |
+| `POST apis/studio-user-data-api/plugin-metadata` | ✅ key | documented | Adds plugin metadata to database. |
+| `POST apis/studio-user-settings/plugin-permissions/{pluginId}` | ✅ key | documented | Creates or updates plugin permissions for a user and plugin. |
 | `POST apis/thumbnail-personalization-api/v1/universes/{universeId}/personalization/create` | ✅ key | documented | Creates a new active thumbnail personalization configuration for a universe. This deactivates the current active configuration, and the new configuration starts its own statistics. |
 | `POST apis/thumbnail-personalization-api/v1/universes/{universeId}/personalization/update` | ✅ key | documented | Replaces the homepage thumbnails in an active personalization configuration without changing its identifier or existing statistics. |
 | `POST apis/thumbnail-personalization-api/v1/universes/{universeId}/thumbnails/uploads` | ✅ key | verified | Uploads one or more images to create homepage thumbnails for a universe. |
 | `POST apis/toolbox-service/v1/saves` | ✅ key | documented | Creates a save. |
 | `POST apis/toolbox-service/v1/saves:bulkDelete` | ✅ key | documented | Bulk deletes saves. Max of 5000 saves per request. |
 | `POST apis/toolbox-service/v2/assets:search` | ✅ key | documented | Search Creator Store Assets |
+| `POST apis/universe-analytics-insights/v2/universes/{universeId}/insights/metrics-summary` | ✅ key | documented | Returns the metrics summary or in-progress status. |
+| `POST apis/universe-analytics-insights/v2/universes/{universeId}/insights/snooze` | ✅ key | documented | Snoozes an insight by the snooze key and insight type. |
 | `POST apis/universe-session-metadata-service/v1/universes/{universeId}/play-sessions/query` | ✅ key | documented | Returns the play sessions of a universe that match the supplied filters, most recently started first. |
+| `POST apis/universes/v1/universes/create` | ✅ key | documented | Creates an experience from a template place, owned by the caller or by a group. |
+| `POST apis/universes/v1/user/universes/{universeId}/places` | ✅ key | documented | Creates a place in an experience by copying a template place. |
 | `POST apis/universes/v1/{universeId}/places/{placeId}/versions` | ✅ key | verified | Publish a Place |
 | `POST apis/virtual-events/v3/universes/{universeId}/game-events` | ✅ key | verified | Create a new game event. Returns the full resource on success. |
-| `POST apis/vlop-api/v1/research/query` | ✅ key | documented | Submit a researcher query |
+| `POST apis/webhook-configuration/v1/groups/{groupId}/webhooks` | ✅ key | documented | Create a webhook under a group. |
+| `POST apis/webhook-configuration/v1/universes/{universeId}/webhooks` | ✅ key | documented | Creates a webhook configuration for a universe (experience). |
+| `POST apis/webhook-configuration/v1/users/{userId}/webhooks` | ✅ key | documented | Create a webhook under a user. |
+| `POST apis/webhook-configuration/v1/webhooks/event/trigger` | ✅ key | documented | Trigger a sample webhook event |
+| `PUT apis/affiliate-links/v1/groups/{groupId}/links` | ✅ key | documented | Update an existing affiliate link by Group |
+| `PUT apis/affiliate-links/v1/links` | ✅ key | documented | Update existing affiliate link by User |
+| `PUT apis/brand-platform/v1/brand-metadata/creator/account-info` | ✅ key | documented | Upsert creator account info. |
+| `PUT apis/brand-platform/v1/brand-metadata/creator/contact-info` | ✅ key | documented | Upsert creator contact information. |
+| `PUT apis/commerce/v1/experiences/{experienceId}/commerce-products/{commerceProductId}` | ✅ key | documented | Updates content on a draft commerce product. |
+| `PUT apis/commerce/v1/experiences/{experienceId}/commerce-products/{commerceProductId}/status` | ✅ key | documented | Update the status of a commerce product for an experience. |
 | `PUT apis/creator-configs-public-api/v1/configs/universes/{universeId}/repositories/{repository}/draft:overwrite` | ✅ key | verified | Overwrites the entire draft with the request payload. |
+| `PUT apis/creator-notifications/v1/creator-stream-notifications/users/{userId}/notification/{notificationId}` | ✅ key | documented | Sets the read status of a notification. |
+| `PUT apis/creator-notifications/v1/creator-stream-notifications/users/{userId}/notifications` | ✅ key | documented | Marks all notifications in a channel as read. |
 | `PUT apis/log-attribute-http-service/v1/universe-regexes/{id}` | ✅ key | documented | Updates the pattern, output, and operation of a universe regex. |
 | `PUT apis/log-attribute-http-service/v1/universe-regexes/{id}/ignore` | ✅ key | documented | Marks an auto-generated universe regex as ignored. |
 | `PUT apis/log-attribute-http-service/v1/universe-regexes/{id}/reorder` | ✅ key | documented | Moves a universe regex to a new position among the regexes with the same status. |
+| `PUT apis/packages-api/v1/places/{placeId}/packages` | ✅ key | documented | Removes all existing symbolic links in a place and adds provided asset Ids of packages as new symbolic links in the place. |
 | `PUT apis/service-efficiency-api/v1/accounts/groups/{groupId}` | ✅ key | documented | Operation to Update an Account for a Group. |
 | `PUT apis/service-efficiency-api/v1/accounts/users/{userId}` | ✅ key | documented | Operation to Update an Account for a User. |
 | `PUT apis/service-efficiency-api/v1/payment_profiles/groups/{groupId}/service_efficiency` | ✅ key | documented | Operation to Set the Service Efficiency Payment Method for a Group. |
 | `PUT apis/service-efficiency-api/v1/payment_profiles/users/{userId}/service_efficiency` | ✅ key | documented | Operation to Set the Service Efficiency Payment Method for a User. |
+| `PUT apis/webhook-configuration/v1/webhooks/{webhookConfigurationId}` | ✅ key | documented | Update a webhook. |
 
 ## assetdelivery
 
@@ -422,7 +611,6 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 
 | Operation | Auth | Checked | Summary |
 |---|---|---|---|
-| `DELETE auth/v1/account/pin` | 🍪 cookie | documented | Request for deletes the account pin from the account. |
 | `GET auth/v1/account-creation/metadata` | ✅ public | documented | Get metadata for adding auth methods. |
 | `GET auth/v1/account/pin` | 🍪 cookie | documented | Gets the account pin status. |
 | `GET auth/v1/auth/metadata` | ✅ public | documented | Gets Auth meta data |
@@ -450,25 +638,17 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET auth/v2/passwords/reset` | ✅ public | documented | Gets metadata needed for the password reset view. |
 | `GET auth/v2/passwords/validate` | ✅ public | documented | Endpoint for checking if a password is valid. |
 | `GET auth/v2/recovery/metadata` | ✅ public | documented | Get metadata for forgot endpoints |
-| `GET auth/v2/revert/account` | ✅ public | documented | Get Revert Account ticket info |
 | `GET auth/v2/username/change/price` | 🍪 cookie | documented | Get the current price for a username change |
 | `GET auth/v2/usernames` | 🍪 cookie | documented | Gets a list of existing usernames on Roblox based on the query parameters |
 | `GET auth/v2/usernames/validate` | 🍪 cookie | documented | Checks if a username is valid. |
-| `PATCH auth/v1/account/pin` | 🍪 cookie | documented | Request made to update the account pin on the account. |
 | `POST auth/v1/account/pin` | 🍪 cookie | documented | Request to create the account pin. |
-| `POST auth/v1/account/pin/lock` | 🍪 cookie | documented | Request to locks the account which has an account pin enabled. |
 | `POST auth/v1/account/pin/unlock` | 🍪 cookie | documented | Requests to unlock the account pin. |
 | `POST auth/v1/account/upgrade` | 🍪 cookie | documented | Attaches a sign-in credential to the calling account. |
 | `POST auth/v1/external/access` | ✅ public | documented | Signs a user up for Roblox and links the account to the authenticated external provider ID. |
-| `POST auth/v1/external/link-candidate/confirm` | ✅ public | documented | Links the sign-in to the account the user picked, then signs them in to it. With `createNew` it instead creates a new account, as sign-up does, and signs them in to that. The session comes back the way the sign-in's intent asks: a cookie for the web redirect, `RBX-Authentication-Ticket` for the app intents. |
+| `POST auth/v1/external/link-candidate/confirm` | ✅ public | documented | Links the sign-in to the account the user picked, then signs them in to it. With `createNew` it instead creates a new account, as sign-up does, and signs them in to that. The session comes back the way the sign-in's intent asks: a cookie for the web redirect, `RBX-Authentication-Ticket` for the app intents. When the step-up policy asks for a full sign-in to the picked account, a refused or missing step does not use up the token. An account with 2-step verification completes the challenge, after the sign-in or on its own when the policy asks for none. `createNew` has no existing account, so it runs no step-up. Linking from a Roblox Player client in China is refused before anything is written, as login is. `createNew` has no such check, the same as sign-up through `/access`, so where minting the session refuses that client (the intents that return a ticket), it does so after the account is created and linked. |
 | `POST auth/v1/external/login` | ✅ public | documented | Logs in a user to Roblox based on the user's authenticated external provider session |
-| `POST auth/v1/external/loginAndLink` | ✅ public | documented | Deprecated endpoint Logins in a user to Roblox, then links the Roblox account to the external provider ID |
-| `POST auth/v1/external/signup` | ✅ public | documented | Signs a user up for Roblox and links the account to the authenticated external provider ID |
-| `POST auth/v1/external/unlink` | ✅ public | documented | Unlink the logged in Roblox account from the current external provider ID |
 | `POST auth/v1/external/{identityProviderId}/sso/native/nonce` | ✅ public | documented | Reserves a nonce for a native SSO sign-in attempt. |
 | `POST auth/v1/external/{identityProviderId}/sso/oauth/callback` | ✅ public | documented | OAuth callback for identity providers that POST the authorization code as form fields (Apple form_post). Apple's first-auth `user` JSON is parsed and carried to identity storage; the form `id_token` is ignored. Web login exchanges code via PKCE and does not treat a form id_token as proof. |
-| `POST auth/v1/external/{identityProviderId}/sso/saml/assertion-consumer-service` | ✅ public | documented | SAML Assertion Consumer Service endpoint that external identity provider calls post user authentication. |
-| `POST auth/v1/identity-verification/login` | ✅ public | documented | Endpoint for login with identity verification |
 | `POST auth/v1/identity/initialize-login` | ✅ public | documented | Initiates identifier-first login flow by returning a list of login methods for user(s). |
 | `POST auth/v1/login` | 🍪 cookie | documented | Authenticates a user. |
 | `POST auth/v1/login/linked` | ✅ public | documented | Endpoint for logging in a user, specifically for linked authentication on PCGDK |
@@ -480,8 +660,7 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST auth/v1/passkey/RenameCredential` | 🍪 cookie | documented | Rename a credential for the specified user. |
 | `POST auth/v1/passkey/StartAuthentication` | ✅ public | documented | Provides a challenge for the Passkey to authenticate. |
 | `POST auth/v1/passkey/StartRegistration` | 🍪 cookie | documented | Initiates Passkey registration by providing credential creation options. |
-| `POST auth/v1/passkey/finish-ar-preauth-registration` | ✅ public | documented | Finishes account recovery pre-auth passkey registration by validating the recovery session, deactivating the user's password, and completing passkey registration. |
-| `POST auth/v1/passkey/finish-preauth-registration` | ✅ public | documented |  |
+| `POST auth/v1/passkey/finish-ar-preauth-registration` | ✅ public | documented | Finishes account recovery pre-auth passkey registration by validating the recovery session, deactivating the user's password and signing out of all sessions (unless post-recovery), and completing passkey registration. |
 | `POST auth/v1/passkey/start-authentication-by-user` | ✅ public | documented | Initializes passkey authentication for the user(s) corresponding to the identifier provided. |
 | `POST auth/v1/passkey/start-preauth-registration` | ✅ public | documented | Initiates Passkey preauthenticated registration by providing credential creation options. |
 | `POST auth/v1/passwords/validate` | ✅ public | documented | Endpoint for checking if a password is valid. |
@@ -490,7 +669,6 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST auth/v1/session/refresh` | 🍪 cookie | documented | Logs out user from the current session and create a new one. |
 | `POST auth/v1/signup` | 🍪 cookie | documented | Endpoint for signing up a new user |
 | `POST auth/v1/signup/linked` | ✅ public | documented | Endpoint for signing up a new user through linked authentication. |
-| `POST auth/v1/social/{provider}/disconnect` | 🍪 cookie | documented | Removes the given social authentication method from current Roblox user if it is connected. |
 | `POST auth/v1/user/passwords/change` | 🍪 cookie | documented | Changes the password for the authenticated user. |
 | `POST auth/v1/username` | 🍪 cookie | documented | Change the user's username |
 | `POST auth/v1/usernames/recover` | ✅ public | documented | Sends an email of all accounts belonging to an email |
@@ -499,7 +677,6 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST auth/v1/validators/username` | 🍪 cookie | documented | Tries to get a valid username if the current username is taken This is a POST request and explicitly does not receive the parameter values from the query |
 | `POST auth/v1/xbox/disconnect` | 🍪 cookie | documented | Unlink the current ROBLOX account from the Xbox live account. |
 | `POST auth/v1/xbox/translate` | 🍪 cookie | documented | Translate the xbox user to roblox user. |
-| `POST auth/v2/identity-verification/login` | ✅ public | documented | Endpoint for login with identity verification |
 | `POST auth/v2/login` | 🍪 cookie | documented | Authenticates a user. |
 | `POST auth/v2/login/linked` | ✅ public | documented | Endpoint for logging in a user, specifically for linked authentication on PCGDK |
 | `POST auth/v2/logout` | 🍪 cookie | documented | Destroys the current authentication session. |
@@ -508,7 +685,6 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST auth/v2/passwords/reset/send` | 🍪 cookie | documented | Sends a password reset email or challenge to the specified target. |
 | `POST auth/v2/passwords/reset/verify` | ✅ public | documented | Verifies a password reset challenge solution. |
 | `POST auth/v2/passwords/validate` | ✅ public | documented | Endpoint for checking if a password is valid. |
-| `POST auth/v2/revert/account` | 🍪 cookie | documented | Submit Revert Account Request |
 | `POST auth/v2/revert/invalidate-tickets` | 🍪 cookie | documented | Invalidates all account security tickets for the authenticated user. This endpoint should be called before enrolling in EPP to ensure old revert links cannot be used. |
 | `POST auth/v2/session/refresh` | 🍪 cookie | documented | Logs out user from the current session and create a new one. |
 | `POST auth/v2/signup` | 🍪 cookie | documented | Endpoint for signing up a new user |
@@ -524,13 +700,14 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 
 | Operation | Auth | Checked | Summary |
 |---|---|---|---|
+| `DELETE avatar/v4/outfits/pin` | 🍪 cookie | documented | Removes the pin for the authenticated user and universe. |
 | `GET avatar/v1/avatar` | 🍪 cookie | documented | Deprecated. Returns details about the authenticated user's avatar. |
 | `GET avatar/v1/avatar-rules` | 🍪 cookie | documented | Returns the business rules related to avatars. |
 | `GET avatar/v1/avatar/metadata` | 🍪 cookie | documented | Returns metadata used by the avatar page of the website. |
 | `GET avatar/v1/game-start-info` | 🍪 cookie | documented | The server will call this on game server start to request general information about the universe This is version 1.1, which returns an entry from the UniverseAvatarType enum. During mixed mode this may return unreliable results. |
 | `GET avatar/v1/outfits/{userOutfitId}/details` | 🍪 cookie | documented | Deprecated. Gets details about the contents of an outfit. |
 | `GET avatar/v1/users/{userId}/avatar` | 🍪 cookie | documented | Deprecated. Returns details about a specified user's avatar. |
-| `GET avatar/v1/users/{userId}/currently-wearing` | 🍪 cookie | documented | Gets a list of asset ids that the user is currently wearing. |
+| `GET avatar/v1/users/{userId}/currently-wearing` | 🍪 cookie | documented | Deprecated. Gets a list of asset ids that the user is currently wearing. |
 | `GET avatar/v1/users/{userId}/outfits` | 🍪 cookie | documented | Deprecated. Deprecated, user v2. Gets a list of outfits for the specified user. |
 | `GET avatar/v2/avatar/avatar` | 🍪 cookie | documented | Deprecated. Returns details about the authenticated user's avatar. |
 | `GET avatar/v2/avatar/users/{userId}/avatar` | 🍪 cookie | documented | Deprecated. Returns details about a specified user's avatar. |
@@ -538,6 +715,7 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET avatar/v3/outfits/{userOutfitId}/details` | 🍪 cookie | documented | Deprecated. Gets details about the contents of an outfit. |
 | `GET avatar/v4/avatar` | 🍪 cookie | documented | Gets the currently wearing avatar definition for the authenticated user. |
 | `GET avatar/v4/avatar/users/{userId}` | 🍪 cookie | documented | Gets the currently wearing avatar definition for the specified user. |
+| `GET avatar/v4/outfits/pinned-outfit` | 🍪 cookie | documented | Gets the outfit pinned for the authenticated user in a universe. |
 | `GET avatar/v4/outfits/{outfitId}/details` | 🍪 cookie | documented | Gets the definition for an outfit. |
 | `PATCH avatar/v2/avatar` | 🍪 cookie | documented | Deprecated. Sets the avatar to the incoming avatar using field masks. |
 | `PATCH avatar/v2/outfits/{userOutfitId}` | 🍪 cookie | documented | Deprecated. Updates the contents of an outfit. |
@@ -554,23 +732,26 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST avatar/v2/outfits/create` | 🍪 cookie | documented | Deprecated. Creates a new outfit. |
 | `POST avatar/v3/outfits/create` | 🍪 cookie | documented | Deprecated. Creates a new outfit. |
 | `POST avatar/v4/outfits/create` | 🍪 cookie | documented | Creates a new outfit. |
+| `PUT avatar/v4/outfits/pin` | 🍪 cookie | documented | Pins an outfit for the authenticated user and universe. |
 
 ## badges
 
 | Operation | Auth | Checked | Summary |
 |---|---|---|---|
-| `DELETE badges/v1/user/badges/{badgeId}` | 🍪 cookie | documented | Removes a badge from the authenticated user. |
+| `DELETE badges/v1/user/badges/{badgeId}` | ✅ key | documented | Removes a badge from the authenticated user. |
 | `GET badges/v1/badges/metadata` | ✅ public | documented | Gets metadata about the badges system. |
 | `GET badges/v1/badges/{badgeId}` | ✅ public | probed | Gets badge information by the badge Id. |
 | `GET badges/v1/universes/{universeId}/badges` | ✅ public | documented | Gets badges by their awarding game. |
+| `GET badges/v1/universes/{universeId}/badges/is-authorized-to-reorder` | ✅ key | documented | Returns whether the requesting user is authorized to reorder badges for the given universe. |
 | `GET badges/v1/universes/{universeId}/free-badges-quota` | ✅ public | documented | Gets the number of free badges left for the current UTC day by their awarding game. |
-| `GET badges/v1/users/{userId}/badges` | 🍪 cookie | documented | Gets a list of badges a user has been awarded. |
+| `GET badges/v1/users/{userId}/badges` | ✅ key | documented | Gets a list of badges a user has been awarded. |
 | `GET badges/v1/users/{userId}/badges/awarded-dates` | 🍪 cookie | documented | Gets timestamps for when badges were awarded to a user. |
 | `GET badges/v1/users/{userId}/badges/{badgeId}/awarded-date` | 🍪 cookie | documented | Gets timestamp for when a single badge was awarded to a user. |
 | `GET badges/v3/users/{userId}/badges` | 🍪 cookie | documented | Gets a list of badges a user has been awarded. |
 | `GET badges/v3/users/{userId}/badges/awarded-dates` | 🍪 cookie | documented | Gets timestamps for when badges were awarded to a user. |
 | `GET badges/v3/users/{userId}/badges/{badgeId}/awarded-date` | 🍪 cookie | documented | Gets timestamp for when a single badge was awarded to a user. |
 | `PATCH badges/v1/badges/{badgeId}` | ✅ key | verified | Updates badge configuration. |
+| `PATCH badges/v1/universes/{universeId}/badges` | ✅ key | documented | Updates the order of a set of badges. |
 | `POST badges/v1/badges/{badgeId}/icon` | 🍪 cookie | documented | Overwrites a badge icon with a new one. |
 | `POST badges/v1/universes/{universeId}/badges` | ✅ key | verified | Creates a new badge. |
 
@@ -578,31 +759,34 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 
 | Operation | Auth | Checked | Summary |
 |---|---|---|---|
-| `DELETE catalog/v1/favorites/users/{userId}/assets/{assetId}/favorite` | 🍪 cookie | documented | Delete a favorite for an asset by the authenticated user. |
-| `DELETE catalog/v1/favorites/users/{userId}/bundles/{bundleId}/favorite` | 🍪 cookie | documented | Delete favorite for the bundle by the authenticated user. |
+| `DELETE catalog/v1/favorites/users/{userId}/assets/{assetId}/favorite` | ✅ key | documented | Delete a favorite for an asset by the authenticated user. |
+| `DELETE catalog/v1/favorites/users/{userId}/bundles/{bundleId}/favorite` | ✅ key | documented | Delete favorite for the bundle by the authenticated user. |
 | `GET catalog/v1/asset-to-category` | ✅ public | documented | Deprecated. Lists a mapping for assets to category IDs to convert from inventory ID to catalog ID. Creates a mapping to link 'Get More' button in inventory page to the relevant catalog page. |
 | `GET catalog/v1/asset-to-subcategory` | ✅ public | documented | Deprecated. Lists a mapping for assets to subcategory IDs to convert from inventory ID to catalog ID. Creates a mapping to link 'Get More' button in inventory page to the relevant catalog page. |
-| `GET catalog/v1/assets/{assetId}/bundles` | 🍪 cookie | documented | Lists the bundles a particular asset belongs to. Use the Id of the last bundle in the response to get the next page. |
-| `GET catalog/v1/bundles/details` | 🍪 cookie | documented | Returns details about the given bundleIds. |
-| `GET catalog/v1/bundles/{bundleId}/details` | 🍪 cookie | documented | Returns details about the given bundleId. |
-| `GET catalog/v1/bundles/{bundleId}/recommendations` | 🍪 cookie | documented | Gets recommendations for a given bundle, bundleId of 0 returns randomized bundles - Accepts both public and authenticated users. |
+| `GET catalog/v1/assets/{assetId}/bundles` | ✅ key | documented | Lists the bundles a particular asset belongs to. Use the Id of the last bundle in the response to get the next page. |
+| `GET catalog/v1/bundles/details` | ✅ key | documented | Returns details about the given bundleIds. |
+| `GET catalog/v1/bundles/{bundleId}/details` | ✅ key | documented | Returns details about the given bundleId. |
+| `GET catalog/v1/bundles/{bundleId}/recommendations` | ✅ key | documented | Gets recommendations for a given bundle, bundleId of 0 returns randomized bundles - Accepts both public and authenticated users. |
+| `GET catalog/v1/catalog/check-item-configuration-access` | ✅ key | documented | Returns whether the user has access to configure the item. |
+| `GET catalog/v1/catalog/items/{itemId}/details` | ✅ key | documented | Returns catalog item details, complete with user ownership and economy information. |
 | `GET catalog/v1/categories` | ✅ public | documented | Deprecated. Lists Category Names and their Ids. |
-| `GET catalog/v1/favorites/assets/{assetId}/count` | 🍪 cookie | documented | Gets the favorite count for the given asset Id. |
-| `GET catalog/v1/favorites/bundles/{bundleId}/count` | 🍪 cookie | documented | Gets the favorite count for the given bundle Id. |
-| `GET catalog/v1/favorites/users/{userId}/assets/{assetId}/favorite` | 🍪 cookie | documented | Gets the favorite model for the asset and user. |
-| `GET catalog/v1/favorites/users/{userId}/bundles/{bundleId}/favorite` | 🍪 cookie | documented | Gets the favorite model for the bundle and user. |
-| `GET catalog/v1/favorites/users/{userId}/favorites/{assetTypeId}/assets` | 🍪 cookie | documented | Lists the marketplace assets favorited by a given user with the given assetTypeId. |
-| `GET catalog/v1/favorites/users/{userId}/favorites/{subtypeId}/bundles` | 🍪 cookie | documented | Lists the bundles favorited by a given user with the given bundle subtypeId.Switched to EAAS style pagination cursors since July 2024. |
+| `GET catalog/v1/favorites/assets/{assetId}/count` | ✅ key | documented | Gets the favorite count for the given asset Id. |
+| `GET catalog/v1/favorites/bundles/{bundleId}/count` | ✅ key | documented | Gets the favorite count for the given bundle Id. |
+| `GET catalog/v1/favorites/users/{userId}/assets/{assetId}/favorite` | ✅ key | documented | Gets the favorite model for the asset and user. |
+| `GET catalog/v1/favorites/users/{userId}/bundles/{bundleId}/favorite` | ✅ key | documented | Gets the favorite model for the bundle and user. |
+| `GET catalog/v1/favorites/users/{userId}/favorites/{assetTypeId}/assets` | ✅ key | documented | Lists the marketplace assets favorited by a given user with the given assetTypeId. |
+| `GET catalog/v1/favorites/users/{userId}/favorites/{subtypeId}/bundles` | ✅ key | documented | Lists the bundles favorited by a given user with the given bundle subtypeId.Switched to EAAS style pagination cursors since July 2024. |
 | `GET catalog/v1/subcategories` | ✅ public | documented | Deprecated. Lists Subcategory Names and their Ids. |
-| `GET catalog/v1/users/{userId}/bundles` | 🍪 cookie | documented | Lists the bundles owned by a given user. |
-| `GET catalog/v1/users/{userId}/bundles/{bundleType}` | 🍪 cookie | documented | Lists the bundles of a given bundle type owned by a given user. |
+| `GET catalog/v1/users/{userId}/bundles` | ✅ key | documented | Lists the bundles owned by a given user. |
+| `GET catalog/v1/users/{userId}/bundles/{bundleType}` | ✅ key | documented | Lists the bundles of a given bundle type owned by a given user. |
 | `GET catalog/v2/assets/{assetId}/bundles` | 🍪 cookie | documented | Lists bundles that contain the given asset (hydrated search-detail shape for marketplace). |
-| `GET catalog/v2/search/items/details` | 🍪 cookie | documented | Search for catalog items. |
-| `POST catalog/v1/catalog/items/details` | 🍪 cookie | documented | Returns details for one or more catalog items. |
+| `GET catalog/v2/recommendations/{subject}` | ✅ key | documented | Generic recommendations endpoint for various catalog subjects - assets, bundles, user-inventory etc. |
+| `GET catalog/v2/search/items/details` | ✅ key | documented | Search for catalog items. |
+| `POST catalog/v1/catalog/items/details` | ✅ key | documented | Returns details for one or more catalog items. |
 | `POST catalog/v1/catalog/items/details/complete` | 🍪 cookie | documented | Returns list of item details complete with user ownership and economy information. Batch version of GetItemDetailsComplete. Items with critical errors are returned in ItemErrors with their corresponding HTTP status code (404 for not-found, 500 for other errors). |
-| `POST catalog/v1/favorites/users/{userId}/assets/{assetId}/favorite` | 🍪 cookie | documented | Create a favorite for an asset by the authenticated user. |
-| `POST catalog/v1/favorites/users/{userId}/bundles/{bundleId}/favorite` | 🍪 cookie | documented | Create a favorite for the bundle by the authenticated user. |
-| `POST catalog/v1/topic/get-topics` | 🍪 cookie | documented | Gets topics for a populated request, or trending queries when the request has no topic inputs. Topics and queries are mutually exclusive in the response. |
+| `POST catalog/v1/favorites/users/{userId}/assets/{assetId}/favorite` | ✅ key | documented | Create a favorite for an asset by the authenticated user. |
+| `POST catalog/v1/favorites/users/{userId}/bundles/{bundleId}/favorite` | ✅ key | documented | Create a favorite for the bundle by the authenticated user. |
+| `POST catalog/v1/topic/get-topics` | ✅ key | documented | Gets topics for a populated request, or trending queries when the request has no topic inputs. Topics and queries are mutually exclusive in the response. |
 
 ## clientsettings
 
@@ -674,8 +858,8 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | Operation | Auth | Checked | Summary |
 |---|---|---|---|
 | `GET economy/v1/assets/{assetId}/resale-data` | 🍪 cookie | documented | Gets asset resale data. |
-| `GET economy/v1/groups/{groupId}/addfunds/allowed` | 🍪 cookie | documented |  |
-| `GET economy/v1/groups/{groupId}/addfunds/latest` | 🍪 cookie | documented |  |
+| `GET economy/v1/groups/{groupId}/addfunds/allowed` | 🍪 cookie | documented | Checks whether the authenticated user can add funds to the specified group. |
+| `GET economy/v1/groups/{groupId}/addfunds/latest` | 🍪 cookie | documented | Gets the add funds rate limit for the specified group, and the date funds were last added if it is still within that limit. |
 | `GET economy/v1/groups/{groupId}/currency` | 🍪 cookie | documented | Gets currency for the specified group. |
 | `GET economy/v1/groups/{groupId}/revenue/summary/{timeFrame}` | 🍪 cookie | documented | Gets recent Robux revenue summary for a group. |
 | `GET economy/v1/groups/{groupId}/snapshot-robux` | 🍪 cookie | documented | Gets the robux amount at old dev-ex rate for the specified group. The response field RobuxAt35 is the amount of robux a group has at the dev ex rate of $3.50 per 1000 robux. |
@@ -709,28 +893,30 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | Operation | Auth | Checked | Summary |
 |---|---|---|---|
 | `GET friends/v1/metadata` | 🍪 cookie | documented |  |
-| `GET friends/v1/my/friends/count` | 🍪 cookie | documented | Get the number of friends a user has |
-| `GET friends/v1/my/friends/requests` | 🍪 cookie | documented | Get all users that friend requests with targetUserId using exclusive start paging |
+| `GET friends/v1/my/friends/count` | ✅ key | documented | Get the number of friends a user has |
+| `GET friends/v1/my/friends/requests` | ✅ key | documented | Get all users that friend requests with targetUserId using exclusive start paging |
 | `GET friends/v1/my/friends/{userId}/check-qr-session` | 🍪 cookie | documented |  |
+| `GET friends/v1/my/friends/{userId}/status` | ✅ key | documented | Gets friend status of a specified user against the requesting user. |
 | `GET friends/v1/my/new-friend-requests/count` | 🍪 cookie | documented |  |
 | `GET friends/v1/my/trusted-friends/candidates` | 🍪 cookie | documented | Get a page of friends that the authenticated user can add as trusted friends. Friends with a pending trusted friend request from the user come after the other friends. A page can be short or empty and still have a cursor, so request pages until nextPageCursor is null. |
 | `GET friends/v1/my/trusted-friends/requests` | 🍪 cookie | documented | Get all incoming trusted friend requests using exclusive start paging. |
-| `GET friends/v1/user/friend-requests/count` | 🍪 cookie | documented | Return the number of pending friend requests. |
+| `GET friends/v1/user/friend-requests/count` | ✅ key | documented | Return the number of pending friend requests. |
 | `GET friends/v1/user/trusted-friend-requests/count` | 🍪 cookie | documented | Return the number of pending trusted friend requests. |
 | `GET friends/v1/users/{targetUserId}/followers` | 🍪 cookie | documented | Get all users that follow user with targetUserId in page response format |
-| `GET friends/v1/users/{targetUserId}/followers/count` | 🍪 cookie | documented | Get the number of following a user has |
+| `GET friends/v1/users/{targetUserId}/followers/count` | ✅ key | documented | Get the number of following a user has |
 | `GET friends/v1/users/{targetUserId}/followings` | 🍪 cookie | documented | Get all users that user with targetUserId is following in page response format |
 | `GET friends/v1/users/{targetUserId}/followings/count` | 🍪 cookie | documented | Get the number of following a user has |
 | `GET friends/v1/users/{userId}/friends` | 🍪 cookie | documented | Get list of all friends for the specified user. |
 | `GET friends/v1/users/{userId}/friends/count` | 🍪 cookie | documented | Get the number of friends a user has |
-| `GET friends/v1/users/{userId}/friends/find` | 🍪 cookie | documented | Get a paginated list of all friends for the specified user. |
+| `GET friends/v1/users/{userId}/friends/find` | ✅ key | documented | Get a paginated list of all friends for the specified user. |
 | `GET friends/v1/users/{userId}/friends/inactive` | 🍪 cookie | documented | Get list of inactive friends for the specified user. |
 | `GET friends/v1/users/{userId}/friends/online` | 🍪 cookie | documented | Get list of all online friends for the specified user. |
-| `GET friends/v1/users/{userId}/friends/search` | 🍪 cookie | documented | Search for friends by name using a text query. |
-| `GET friends/v1/users/{userId}/friends/statuses` | 🍪 cookie | documented | Gets a list of friend statuses of specified users against the specified user. |
+| `GET friends/v1/users/{userId}/friends/recommendations` | ✅ key | documented | Get Friend Recommendations for a user, based on the recommendation source they're in an experiment for |
+| `GET friends/v1/users/{userId}/friends/search` | ✅ key | documented | Search for friends by name using a text query. |
+| `GET friends/v1/users/{userId}/friends/statuses` | ✅ key | documented | Gets a list of friend statuses of specified users against the specified user. |
 | `GET friends/v2/users/{userId}/friends/find` | 🍪 cookie | documented | Get a paginated list of all friends for the specified user. |
 | `POST friends/v1/my/friends/refresh-qr-session` | 🍪 cookie | documented |  |
-| `POST friends/v1/user/following-exists` | 🍪 cookie | documented | Returns whether or not the current user is following each userId in a list of userIds |
+| `POST friends/v1/user/following-exists` | ✅ key | documented | Returns whether or not the current user is following each userId in a list of userIds |
 | `POST friends/v1/user/{userId}/multiget-are-friends` | 🍪 cookie | documented | Check if the requesting user is friends with the specified users. |
 | `POST friends/v1/users/{targetUserId}/follow` | 🍪 cookie | documented | Creates the following between a user and user with targetUserId |
 | `POST friends/v1/users/{targetUserId}/unfollow` | 🍪 cookie | documented | Deletes the following between a user and user with targetUserId |
@@ -752,7 +938,7 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET gameinternationalization/v1/automatic-translation/games/{gameId}/quota` | 🍪 cookie | probed | Returns the automatic translation quota info for a game. The user must still have proper permissions for the game to get this info. |
 | `GET gameinternationalization/v1/automatic-translation/languages/{languageCode}/target-languages` | 🍪 cookie | documented | Checks if the requested target languages are allowed for automatic translation based on the source language. If there are no requested target languages, then all allowed target languages for the source language will be returned. |
 | `GET gameinternationalization/v1/badges/{badgeId}/icons` | ✅ key | documented | Get all icons for a badge |
-| `GET gameinternationalization/v1/badges/{badgeId}/name-description` | ✅ key | documented |  |
+| `GET gameinternationalization/v1/badges/{badgeId}/name-description` | ✅ key | documented | Get all names and descriptions of a badge |
 | `GET gameinternationalization/v1/developer-products/{developerProductId}/icons` | ✅ key | documented | Get all icons for a developer product |
 | `GET gameinternationalization/v1/developer-products/{developerProductId}/name-description` | ✅ key | documented | Get all names and descriptions of a developer product |
 | `GET gameinternationalization/v1/game-icon/games/{gameId}` | ✅ key | documented | Get all icons for a game |
@@ -795,12 +981,12 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `PATCH gameinternationalization/v1/supported-languages/games/{gameId}/languages/{languageCode}/image-translation-status` | ✅ key | documented | Enable or disable image translation for a game and language. |
 | `PATCH gameinternationalization/v1/supported-languages/games/{gameId}/languages/{languageCode}/universe-display-info-automatic-translation-settings` | ✅ key | documented | Update the switch which controls if the UniverseDisplayInformation should be automatically translated. |
 | `POST gameinternationalization/v1/autolocalization/games/{gameId}/autolocalizationtable` | 🍪 cookie | documented | Deprecated.  |
-| `POST gameinternationalization/v1/badges/{badgeId}/icons/language-codes/{languageCode}` | ✅ key | documented | Update a badge's icon |
-| `POST gameinternationalization/v1/developer-products/{developerProductId}/icons/language-codes/{languageCode}` | ✅ key | documented | Update a developer product's icon |
-| `POST gameinternationalization/v1/game-icon/games/{gameId}/language-codes/{languageCode}` | ✅ key | documented | Update a game's icon |
-| `POST gameinternationalization/v1/game-passes/{gamePassId}/icons/language-codes/{languageCode}` | ✅ key | documented | Update a game pass's icon |
+| `POST gameinternationalization/v1/badges/{badgeId}/icons/language-codes/{languageCode}` | ✅ key | documented | Update a badge's localized icon |
+| `POST gameinternationalization/v1/developer-products/{developerProductId}/icons/language-codes/{languageCode}` | ✅ key | documented | Update a developer product's localized icon |
+| `POST gameinternationalization/v1/game-icon/games/{gameId}/language-codes/{languageCode}` | ✅ key | documented | Update a game's localized icon |
+| `POST gameinternationalization/v1/game-passes/{gamePassId}/icons/language-codes/{languageCode}` | ✅ key | documented | Update a game pass's localized icon |
 | `POST gameinternationalization/v1/game-thumbnails/games/{gameId}/language-codes/{languageCode}/alt-text` | ✅ key | verified | Updates the game thumbnail alt text. |
-| `POST gameinternationalization/v1/game-thumbnails/games/{gameId}/language-codes/{languageCode}/image` | ✅ key | verified | Uploads the game thumbnail. |
+| `POST gameinternationalization/v1/game-thumbnails/games/{gameId}/language-codes/{languageCode}/image` | ✅ key | verified | Uploads a localized game thumbnail. |
 | `POST gameinternationalization/v1/game-thumbnails/games/{gameId}/language-codes/{languageCode}/images/order` | ✅ key | documented | Orders the specified image Ids for the game thumbnails. |
 | `POST gameinternationalization/v1/name-description/games/translation-history` | ✅ key | documented | Gets the history for name or description in a provided language. |
 | `POST gameinternationalization/v1/translation-analytics/games/{gameId}/request-translation-analytics-report` | 🍪 cookie | documented | Request translation analytics report to be generated |
@@ -846,39 +1032,55 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 
 | Operation | Auth | Checked | Summary |
 |---|---|---|---|
-| `DELETE groups/v1/groups/{groupId}/social-links/{socialLinkId}` | 🍪 cookie | documented | Deletes a social link from a group. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to manage social links get an error. The social link must belong to the group. If the social link does not exist, the call succeeds and changes nothing. |
+| `DELETE groups/v1/groups/{groupId}/announcements/{announcementId}` | ✅ key | documented | Delete Group Announcement |
+| `DELETE groups/v1/groups/{groupId}/roles/{roleId}/users/{userId}` | ✅ key | documented | Remove Role from Group Member |
+| `DELETE groups/v1/groups/{groupId}/rolesets/{rolesetId}` | ✅ key | documented | Delete Group Role |
+| `DELETE groups/v1/groups/{groupId}/social-links/{socialLinkId}` | ✅ key | documented | Delete Group Social Link |
 | `DELETE groups/v2/groups/{groupId}/invitations/{invitationId}` | ✅ key | documented | Revoke an invitation to a group (member manager) |
-| `GET groups/v1/groups/{groupId}/audit-log` | ✅ key | documented | Gets a page of the audit log of a group. The caller needs permission to view the audit log of the group. Callers get an error when the group is locked. A limit above 500 gets an error. When no action type is set, the page does not include join and leave actions. The number of entries on a page can differ from the limit. |
-| `GET groups/v1/groups/{groupId}/features` | 🍪 cookie | documented | Gets the freeze status of each feature of a group. Also gets whether the group is locked. The caller must have permission to manage the features of the group. |
+| `GET groups/v1/groups/{groupId}/announcements` | ✅ key | documented | List Group Announcements |
+| `GET groups/v1/groups/{groupId}/audit-log` | ✅ key | documented | List Group Audit Log Entries |
+| `GET groups/v1/groups/{groupId}/bans` | 🍪 cookie | documented | List Group Bans |
+| `GET groups/v1/groups/{groupId}/blocked-keywords` | 🍪 cookie | documented | List Group Blocked Keywords |
+| `GET groups/v1/groups/{groupId}/forums` | 🍪 cookie | documented | List Group Forum Categories |
+| `GET groups/v1/groups/{groupId}/forums/{categoryId}/posts` | 🍪 cookie | documented | List Group Forum Posts |
+| `GET groups/v1/groups/{groupId}/forums/{categoryId}/posts/pinned` | 🍪 cookie | documented | List Pinned Group Forum Posts |
+| `GET groups/v1/groups/{groupId}/forums/{categoryId}/posts/{postId}/comments` | 🍪 cookie | documented | List Forum Post Comments |
+| `GET groups/v1/groups/{groupId}/join-requests` | 🍪 cookie | documented | List Group Join Requests |
+| `GET groups/v1/groups/{groupId}/join-requests/users/{userId}` | 🍪 cookie | documented | Get Group Join Request |
 | `GET groups/v1/groups/{groupId}/payouts/latest` | 🍪 cookie | documented | Gets the latest one-time payout for each requested user. |
 | `GET groups/v1/groups/{groupId}/payouts/suggested` | 🍪 cookie | documented | Gets suggested one-time payouts for eligible collaborators. |
 | `GET groups/v1/groups/{groupId}/payouts/universes` | 🍪 cookie | documented | Gets payout-visible universes for a group. |
-| `GET groups/v1/groups/{groupId}/roles` | 🍪 cookie | documented | Gets the roles of a group. Each role includes its member count. Private roles are absent unless the caller asks for them and can view private roles in the group. Role descriptions are returned only when the caller can change member ranks in the group. Callers get an error when the group does not exist. A locked group still returns its roles. |
-| `GET groups/v1/groups/{groupId}/settings` | ✅ key | documented | Gets the settings of a group. Only members of the group can call it. Callers get an error when the group is locked. |
-| `GET groups/v1/groups/{groupId}/social-links` | 🍪 cookie | documented | Gets the social links of a group. Callers who are not eligible to view social links get an error. Callers get an error where local policy does not allow external links. |
-| `GET groups/v1/roles` | 🍪 cookie | documented | Gets roles by their IDs. You can request up to 100 roles. The response omits IDs that are not valid or do not exist. The response omits private roles unless the caller asks for them and can view private roles in the group of the role. The response does not include role descriptions or member counts. |
+| `GET groups/v1/groups/{groupId}/roles` | ✅ key | documented | List Group Roles |
+| `GET groups/v1/groups/{groupId}/roles/{roleSetId}/users` | 🍪 cookie | documented | List Group Role Members |
+| `GET groups/v1/groups/{groupId}/settings` | ✅ key | documented | Get Group Settings |
+| `GET groups/v1/groups/{groupId}/social-links` | ✅ key | documented | List Group Social Links |
+| `GET groups/v1/roles` | ✅ key | documented | Get Group Roles by ID |
 | `GET groups/v1/universes/{universeId}/payouts` | ✅ key | documented | Gets recurring payouts for a group-owned universe. |
-| `GET groups/v1/user/groups/pending` | ✅ key | documented | Gets groups that the authenticated user has requested to join |
-| `GET groups/v2/groups` | 🍪 cookie | documented | Gets groups by their IDs. You can request up to 100 groups. The response omits groups that do not exist. The response includes locked groups. The response does not include member counts. |
-| `GET groups/v2/groups/{entityId}/permissions/resolved` | 🍪 cookie | documented | Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group. When you omit groupId, the entity type must be universes. The caller must be authenticated. |
+| `GET groups/v1/user/groups/pending` | ✅ key | documented | List Pending Group Join Requests |
+| `GET groups/v2/groups` | ✅ key | documented | Get Groups by ID |
+| `GET groups/v2/groups/{entityId}/permissions/resolved` | ✅ key | documented | Get Resolved Permissions |
 | `GET groups/v2/groups/{groupId}/invitations` | ✅ key | documented | List open invitations to a group |
 | `GET groups/v2/groups/{groupId}/invitations/{invitationId}` | ✅ key | documented | Get an invitation to a group |
 | `GET groups/v2/groups/{groupId}/roles/{roleId}/invitations` | ✅ key | documented | List open invitations to a group that grant a role |
-| `GET groups/v2/groups/{groupId}/roles/{roleId}/permissions` | 🍪 cookie | documented | Gets the permissions of a role on a group, or on an experience or forum category of the group. When you omit entityType and entityId, the entity is the group. The group owner can call it. Other callers must have permission to view role permissions, and their highest role must rank above the target role. Callers who can view and edit role permissions can also view the permissions of their own highest role. |
-| `GET groups/v2/groups/{groupId}/roles/{roleId}/permissions/{entityType}/{entityId}` | 🍪 cookie | documented | Gets the permissions of a role on a group, or on an experience or forum category of the group. When you omit entityType and entityId, the entity is the group. The group owner can call it. Other callers must have permission to view role permissions, and their highest role must rank above the target role. Callers who can view and edit role permissions can also view the permissions of their own highest role. |
-| `GET groups/v2/groups/{groupId}/users/search` | 🍪 cookie | documented | Searches the members of a group by name. The caller must be authenticated. When the member list of the group is not public, the caller must be a member of the group. |
+| `GET groups/v2/groups/{groupId}/roles/{roleId}/permissions` | ✅ key | documented | Get Group Role Permissions |
+| `GET groups/v2/groups/{groupId}/roles/{roleId}/permissions/{entityType}/{entityId}` | ✅ key | documented | Get Group Role Permissions |
+| `GET groups/v2/groups/{groupId}/users/search` | ✅ key | documented | Search Group Members |
 | `GET groups/v2/groups/{groupId}/users/{userId}/invitation` | ✅ key | documented | Get the open invitation to a group for a user |
-| `GET groups/v2/groups/{groupId}/{entityType}/permissions/resolved` | 🍪 cookie | documented | Gets the roles of a group and the permissions that the caller has on each role. The caller must be authenticated. The response includes the private roles that the caller can view. All roles are on one page, and the response has no page cursors. |
-| `GET groups/v2/groups/{groupId}/{entityType}/{entityId}/permissions/resolved` | 🍪 cookie | documented | Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group. When you omit groupId, the entity type must be universes. The caller must be authenticated. |
-| `GET groups/v2/{entityType}/{entityId}/permissions/resolved` | 🍪 cookie | documented | Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group. When you omit groupId, the entity type must be universes. The caller must be authenticated. |
-| `PATCH groups/v1/groups/{groupId}/description` | ✅ key | documented | Changes the description of a group. Only the group owner or a user with permission to change the group description can call it. The new description goes through text filtering. The change is recorded in the audit log of the group. Callers get an error when the group is locked, or when policy does not allow content for the group. |
+| `GET groups/v2/groups/{groupId}/{entityType}/permissions/resolved` | ✅ key | documented | List Resolved Permissions for Group Roles |
+| `GET groups/v2/groups/{groupId}/{entityType}/{entityId}/permissions/resolved` | ✅ key | documented | Get Resolved Permissions |
+| `GET groups/v2/{entityType}/{entityId}/permissions/resolved` | ✅ key | documented | Get Resolved Permissions |
+| `PATCH groups/v1/groups/{groupId}/announcements/{announcementId}` | ✅ key | documented | Update Group Announcement |
+| `PATCH groups/v1/groups/{groupId}/description` | ✅ key | documented | Update Group Description |
 | `PATCH groups/v1/groups/{groupId}/notification-preference` | ✅ key | documented | Updates the group's settings |
+| `PATCH groups/v1/groups/{groupId}/rolesets/{rolesetId}` | ✅ key | documented | Update Group Role |
 | `PATCH groups/v1/groups/{groupId}/settings` | ✅ key | documented | Updates the group's settings |
-| `PATCH groups/v1/groups/{groupId}/social-links/{socialLinkId}` | 🍪 cookie | documented | Updates a social link on a group. The request replaces the type, URL, and title of the link. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to create social links get an error. The social link must belong to the group. The text filter checks the title. A moderated title gets an error. A group can have only one social link of each type. |
-| `PATCH groups/v1/groups/{groupId}/status` | ✅ key | documented | Sets group status |
+| `PATCH groups/v1/groups/{groupId}/social-links/{socialLinkId}` | ✅ key | documented | Update Group Social Link |
 | `PATCH groups/v2/groups/{groupId}/invitations/{invitationId}` | ✅ key | documented | Accept or decline an invitation to a group (recipient) |
 | `POST groups/v1/groups/policies` | ✅ key | documented | Gets group policy info used for compliance. |
-| `POST groups/v1/groups/{groupId}/social-links` | 🍪 cookie | documented | Creates a social link on a group. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to create social links get an error. A group has a maximum number of social links. The text filter checks the title. A moderated title gets an error. |
+| `POST groups/v1/groups/{groupId}/announcements/drafts` | ✅ key | documented | Create Group Announcement Draft |
+| `POST groups/v1/groups/{groupId}/announcements/drafts/{draftId}/publish` | ✅ key | documented | Publish Group Announcement Draft |
+| `POST groups/v1/groups/{groupId}/rolesets/create` | ✅ key | documented | Create Group Role |
+| `POST groups/v1/groups/{groupId}/social-links` | ✅ key | documented | Create Group Social Link |
 
 ## inventory
 
@@ -921,7 +1123,6 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `GET itemconfiguration/v1/collectibles/publishing-fees/preview` | ✅ key | documented | Previews the publishing fee for an item type before the item exists, so the fee can be shown at upload time. Takes the item's type directly instead of a target id. |
 | `GET itemconfiguration/v1/collectibles/regional-pricing/preview` | ✅ key | documented | Get the preview for regional prices. |
 | `GET itemconfiguration/v1/collectibles/regional-pricing/representative-countries` | ✅ key | documented | Get the representative countries for regional pricing. |
-| `GET itemconfiguration/v1/collectibles/rental-pricing/preview` | ✅ key | documented | Gets the rental pricing preview for a collectible item. Can include regional pricing if enabled. |
 | `GET itemconfiguration/v1/collectibles/revenue-split` | ✅ key | documented | Get Revenue Split for collectibles. |
 | `GET itemconfiguration/v1/collectibles/{collectibleItemId}/restock-eligibility` | ✅ key | documented | Returns structured restock eligibility information for a given collectible item. This is the single source of truth the frontend should use to determine whether restocking is available, instead of re-deriving from individual flags. |
 | `GET itemconfiguration/v1/collectibles/{collectibleItemId}/restocking-fees` | ✅ key | documented | Get the restocking fee for a given collectible item and additional quantity. |
@@ -1117,7 +1318,7 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 |---|---|---|---|
 | `GET twostepverification/v1/metadata` | 🍪 cookie | documented | Gets two step verification system metadata. |
 | `GET twostepverification/v1/users/{userId}/configuration` | 🍪 cookie | documented | Gets two step verification configuration for the specified user. |
-| `GET twostepverification/v1/users/{userId}/recovery-codes` | 🍪 cookie | documented | Gets the current status of recovery codes for a user. |
+| `GET twostepverification/v1/users/{userId}/recovery-codes` | ✅ key | documented | Gets the current status of recovery codes for a user. |
 | `POST twostepverification/v1/users/{userId}/challenges/authenticator/verify` | 🍪 cookie | documented | Verifies a two step verification challenge code via authenticator app. |
 | `POST twostepverification/v1/users/{userId}/challenges/cross-device/retract` | 🍪 cookie | documented | Reverts a user's dialog state from ACTIVE to PENDING. |
 | `POST twostepverification/v1/users/{userId}/challenges/cross-device/retry` | 🍪 cookie | documented | Retry a Cross Device two step verification approval. |
@@ -1131,7 +1332,6 @@ Every operation in the pinned Roblox document, which `rbx-web api call` and the 
 | `POST twostepverification/v1/users/{userId}/challenges/security-key/verify-finish` | 🍪 cookie | documented | Validates the assertion data returned by the security key. |
 | `POST twostepverification/v1/users/{userId}/challenges/security-key/verify-start` | 🍪 cookie | documented | Provides a challenge for the security key to authenticate. |
 | `POST twostepverification/v1/users/{userId}/challenges/sms/send-code` | 🍪 cookie | documented | Sends a two step verification code via SMS for the specified user. |
-| `POST twostepverification/v1/users/{userId}/challenges/sms/verify` | 🍪 cookie | documented | Verifies a two step verification challenge with a code sent via SMS. |
 | `POST twostepverification/v1/users/{userId}/configuration/authenticator/disable` | 🍪 cookie | documented | Disables two step verification via authenticator for the specified user. |
 | `POST twostepverification/v1/users/{userId}/configuration/authenticator/enable` | 🍪 cookie | documented | Initiates enabling authenticator-based two step verification for the specified user. |
 | `POST twostepverification/v1/users/{userId}/configuration/authenticator/enable-verify` | 🍪 cookie | documented | Finishes enabling authenticator-based two step verification for the specified user. |

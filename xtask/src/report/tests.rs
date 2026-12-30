@@ -586,6 +586,7 @@ fn stale_builtin_overlays_are_listed_in_json_and_body() {
             "analytics-alert-create-required",
             "asset-create-required",
             "asset-scopes-are-alternatives",
+            "badge-reads-need-no-key",
             "conditional-rule-empty-is-dropped",
             "config-revision-skip-does-not-page",
             "event-create-required",

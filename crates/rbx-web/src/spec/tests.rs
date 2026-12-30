@@ -180,7 +180,19 @@ fn embedded_badge_twins_cookie_reads_and_public_thumbnails() {
     assert_eq!(badge.transports[1].auth, cookie_only);
     let read = spec.operation("GET badges/v1/badges/{badgeId}").unwrap();
     assert_eq!(read.transports.len(), 1);
-    assert_eq!(read.transports[0].auth, cookie_only);
+    assert_eq!(
+        read.transports[0].auth,
+        AuthSet {
+            api_key: true,
+            cookie: true,
+            oauth2: true
+        }
+    );
+    let media = spec
+        .operation("GET games/v2/games/{universeId}/media")
+        .unwrap();
+    assert_eq!(media.transports.len(), 1);
+    assert_eq!(media.transports[0].auth, cookie_only);
     let thumbnail = spec.operation("GET thumbnails/v1/badges/icons").unwrap();
     assert!(thumbnail.transports[0].auth.is_public());
     let icon = spec

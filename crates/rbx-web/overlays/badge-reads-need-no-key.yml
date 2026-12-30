@@ -1,0 +1,9 @@
+rbx-web-patch:
+  reason: On 2026-12-30 these two operations, which the document labels API key only since creator-docs 09adc49 (it called them public before), answered 200 to requests with no credentials.
+  verified: 2026-12-30
+
+operations:
+  "GET badges/v1/badges/metadata":
+    security: []
+  "GET badges/v1/universes/{universeId}/free-badges-quota":
+    security: []

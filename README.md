@@ -112,24 +112,24 @@ Roblox's document is wrong in places. Patch files correct it, and you can [write
 | `accountsettings` | 15 | 0 | 15 | 0 | 0 | 0 |
 | `adconfiguration` | 11 | 0 | 11 | 0 | 0 | 0 |
 | `ads` | 4 | 0 | 4 | 0 | 0 | 0 |
-| `apis` | 322 | 314 | 8 | 0 | 18 | 25 |
+| `apis` | 511 | 503 | 8 | 0 | 18 | 25 |
 | `assetdelivery` | 15 | 0 | 15 | 0 | 0 | 0 |
-| `auth` | 97 | 47 | 50 | 0 | 0 | 0 |
-| `avatar` | 30 | 0 | 30 | 0 | 0 | 0 |
-| `badges` | 14 | 6 | 8 | 0 | 1 | 2 |
-| `catalog` | 25 | 4 | 21 | 0 | 0 | 0 |
+| `auth` | 84 | 39 | 45 | 0 | 0 | 0 |
+| `avatar` | 33 | 0 | 33 | 0 | 0 | 0 |
+| `badges` | 16 | 10 | 6 | 0 | 1 | 2 |
+| `catalog` | 28 | 26 | 2 | 0 | 0 | 0 |
 | `clientsettings` | 11 | 7 | 4 | 0 | 0 | 0 |
 | `contacts` | 3 | 0 | 3 | 0 | 0 | 0 |
 | `develop` | 36 | 16 | 20 | 0 | 4 | 2 |
 | `economy` | 14 | 0 | 14 | 0 | 0 | 0 |
 | `economycreatorstats` | 1 | 0 | 1 | 0 | 0 | 0 |
 | `followings` | 5 | 5 | 0 | 0 | 0 | 0 |
-| `friends` | 26 | 0 | 26 | 0 | 0 | 0 |
+| `friends` | 28 | 10 | 18 | 0 | 0 | 0 |
 | `gameinternationalization` | 66 | 41 | 25 | 0 | 3 | 2 |
 | `games` | 31 | 1 | 30 | 0 | 0 | 0 |
-| `groups` | 33 | 15 | 18 | 0 | 0 | 0 |
+| `groups` | 49 | 37 | 12 | 0 | 0 | 0 |
 | `inventory` | 15 | 12 | 3 | 0 | 0 | 0 |
-| `itemconfiguration` | 51 | 46 | 5 | 0 | 0 | 0 |
+| `itemconfiguration` | 50 | 45 | 5 | 0 | 0 | 0 |
 | `locale` | 9 | 7 | 2 | 0 | 0 | 0 |
 | `localizationtables` | 17 | 9 | 8 | 0 | 1 | 1 |
 | `notifications` | 16 | 0 | 16 | 0 | 0 | 0 |
@@ -141,9 +141,9 @@ Roblox's document is wrong in places. Patch files correct it, and you can [write
 | `thumbnailsresizer` | 2 | 2 | 0 | 0 | 0 | 0 |
 | `trades` | 15 | 0 | 15 | 0 | 0 | 0 |
 | `translationroles` | 4 | 0 | 4 | 0 | 0 | 0 |
-| `twostepverification` | 30 | 0 | 30 | 0 | 0 | 0 |
+| `twostepverification` | 29 | 1 | 28 | 0 | 0 | 0 |
 | `users` | 18 | 0 | 18 | 0 | 0 | 0 |
-| **All** | 988 | 543 | 445 | 0 | 27 | 33 |
+| **All** | 1188 | 782 | 406 | 0 | 27 | 33 |
 
 <!-- coverage:end -->
 

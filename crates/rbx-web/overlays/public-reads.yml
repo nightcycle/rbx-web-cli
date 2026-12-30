@@ -1,5 +1,5 @@
 rbx-web-patch:
-  reason: On 2026-12-01 these six operations, which the document labels cookie-only, answered 200 to requests with no credentials.
+  reason: On 2026-12-01 these six operations, which the document then labelled cookie-only, answered 200 to requests with no credentials.
   verified: 2026-12-01
 
 operations:

@@ -168,7 +168,7 @@ pub(crate) mod tests {
     pub(crate) fn without_experience_name() -> Spec {
         let mut spec = pinned();
         spec.apply_patch(
-            &json!({"components": {"schemas": {"Universe": {"properties": {"displayName": null}}}}}),
+            &json!({"components": {"schemas": {"OpenCloudUniversesService.Universe": {"properties": {"displayName": null}}}}}),
         )
         .unwrap();
         spec

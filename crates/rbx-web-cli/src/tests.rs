@@ -13,7 +13,7 @@ const COOKIE: &str = "_|WARNING:-DO-NOT-SHARE|_cookievalue987";
 
 const UNIVERSE: &str = "GET apis/cloud/v2/universes/{universeId}";
 const KEY_PATCH: &str = "PATCH apis/ads-management/v1/campaigns/{id}";
-const COOKIE_ONLY: &str = "GET badges/v1/users/{userId}/badges";
+const COOKIE_ONLY: &str = "GET accountinformation/v1/users/{userId}/promotion-channels";
 const PUBLIC: &str = "GET badges/v1/badges/metadata";
 
 struct Outcome {
@@ -620,6 +620,8 @@ const PATCHED_READS: &[&str] = &[
     "GET thumbnails/v1/games/icons",
     "GET thumbnails/v1/games/multiget/thumbnails",
     "GET thumbnails/v1/developer-products/icons",
+    "GET badges/v1/badges/metadata",
+    "GET badges/v1/universes/{universeId}/free-badges-quota",
 ];
 
 struct PatchDirectory(std::path::PathBuf);
@@ -660,7 +662,7 @@ impl Drop for PatchDirectory {
 }
 
 #[test]
-fn list_public_contains_all_six_builtin_corrections() {
+fn list_public_contains_every_builtin_correction() {
     let result = run_plain(&["api", "list", "--auth", "public", "--json"]);
     assert_eq!(result.code, 0, "{}", result.err);
     let operations: Vec<Value> = serde_json::from_str(&result.out()).unwrap();
@@ -684,8 +686,8 @@ fn list_public_contains_all_six_builtin_corrections() {
                     .any(|transport| transport.auth.is_public())
         })
         .count();
-    // The document's own public operations, and the six reads the built-in overlay adds to them.
-    // If Roblox made one of the six public itself, the overlay would add only five and this fails.
+    // The document's own public operations, and the reads the built-in patches add to them. If
+    // Roblox made one of those public itself, the patches would add one fewer and this fails.
     assert_eq!(operations.len(), previous_count + PATCHED_READS.len());
 }
 

@@ -624,6 +624,7 @@ fn builtins_load_and_every_one_changes_the_embedded_spec() {
             "analytics-alert-create-required",
             "asset-create-required",
             "asset-scopes-are-alternatives",
+            "badge-reads-need-no-key",
             "conditional-rule-empty-is-dropped",
             "config-revision-skip-does-not-page",
             "event-create-required",
@@ -654,6 +655,8 @@ fn builtins_load_and_every_one_changes_the_embedded_spec() {
             || overlay.name == "asset-scopes-are-alternatives"
         {
             Some("2026-12-05")
+        } else if overlay.name == "badge-reads-need-no-key" {
+            Some("2026-12-30")
         } else {
             Some("2026-12-01")
         };
@@ -675,6 +678,7 @@ fn builtins_load_and_every_one_changes_the_embedded_spec() {
     assert_eq!(changed("analytics-alert-create-required"), Some(1));
     assert_eq!(changed("asset-create-required"), Some(1));
     assert_eq!(changed("asset-scopes-are-alternatives"), Some(2));
+    assert_eq!(changed("badge-reads-need-no-key"), Some(2));
     assert_eq!(changed("conditional-rule-empty-is-dropped"), Some(0));
     assert_eq!(changed("config-revision-skip-does-not-page"), Some(1));
     assert_eq!(changed("event-create-required"), Some(1));
@@ -888,6 +892,8 @@ fn localization_reads_add_cookie_and_preserve_key_and_scopes_without_adding_oaut
 
 #[test]
 fn unavailable_localization_scope_removes_keys_preserves_other_auth_and_becomes_stale() {
+    // Added to the document after the evidence for this patch, which therefore leaves it alone.
+    const NEWER: &str = "POST apis/feedback-api/v1/feedback/create-localization";
     let mut before = Spec::embedded().unwrap();
     let overlays = builtin().unwrap();
     let patch = overlays
@@ -917,7 +923,7 @@ fn unavailable_localization_scope_removes_keys_preserves_other_auth_and_becomes_
             })
         })
         .collect();
-    assert_eq!(candidates.len(), 28);
+    assert_eq!(candidates.len(), 29);
     let expected: Vec<_> = candidates
         .iter()
         .filter(|operation| {
@@ -925,6 +931,7 @@ fn unavailable_localization_scope_removes_keys_preserves_other_auth_and_becomes_
                 .transports
                 .iter()
                 .all(|transport| transport.auth.cookie)
+                && operation.id != NEWER
         })
         .map(|operation| operation.id.clone())
         .collect();
@@ -939,6 +946,7 @@ fn unavailable_localization_scope_removes_keys_preserves_other_auth_and_becomes_
         [
             "GET gameinternationalization/v1/automatic-translation/languages/{languageCode}/target-languages",
             "GET gameinternationalization/v1/source-language/games/{gameId}/language-with-locales",
+            NEWER,
         ]
     );
     let mut after = before.clone();
@@ -1142,7 +1150,7 @@ fn legacy_settings_text_changes_only_the_shared_response_model_and_no_write() {
 }
 
 #[test]
-fn six_single_cookie_transports_become_public_after_loading() {
+fn six_reads_that_name_a_credential_become_public_after_loading() {
     let before = Spec::embedded().unwrap();
     let loaded = load_spec(None, &DIALECT).unwrap();
     for (id, expected_host) in PUBLIC_READS {
@@ -1151,14 +1159,19 @@ fn six_single_cookie_transports_become_public_after_loading() {
         assert_eq!(operation.transports.len(), 1, "{id}");
         let transport = &operation.transports[0];
         assert_eq!(host(&transport.base_url), Some(*expected_host));
-        assert!(
-            transport.auth.cookie && !transport.auth.api_key && !transport.auth.oauth2,
-            "{id}"
-        );
+        // Since creator-docs 09adc49 the badge reads take a key and OAuth 2 too.
+        let badge = id.starts_with("GET badges/");
+        assert!(transport.auth.cookie, "{id}");
+        assert_eq!(transport.auth.api_key, badge, "{id}");
+        assert_eq!(transport.auth.oauth2, badge, "{id}");
         assert!(!transport.auth.is_public(), "{id}");
         assert_eq!(
             before.pointer(&transport.pointer).unwrap()["security"],
-            json!([{}, {"roblox-legacy-cookie": []}])
+            if badge {
+                json!([{}, {"roblox-legacy-cookie": []}, {"roblox-api-key": []}, {"roblox-oauth2": ["badge:read"]}])
+            } else {
+                json!([{}, {"roblox-legacy-cookie": []}])
+            }
         );
         assert!(
             loaded

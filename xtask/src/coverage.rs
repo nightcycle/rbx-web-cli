@@ -208,7 +208,8 @@ mod tests {
         for row in [
             "| `GET badges/v1/badges/{badgeId}` | ✅ public | probed |",
             "| `PATCH badges/v1/badges/{badgeId}` | ✅ key | verified |",
-            "| `GET badges/v1/users/{userId}/badges` | 🍪 cookie | documented |",
+            "| `GET badges/v1/users/{userId}/badges` | ✅ key | documented |",
+            "| `GET accountinformation/v1/metadata` | 🍪 cookie | documented |",
         ] {
             assert!(page.contains(row), "{row}");
         }
